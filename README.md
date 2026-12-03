@@ -137,9 +137,9 @@ jupyter notebook
 The `tools/` folder is mainly for repository maintenance. It is useful to you first, and secondarily to anyone cloning the repo who wants to manage or export the course files in the same way.
 
 - `download.py`
-  Exports one lab workspace to a ZIP in the directory where you run it. With `DOWNLOAD_ALL_LABS = True`, set `LAB_WORKSPACE_ROOT` to the workspace's actual path or create an empty `.lab-workspace-root` file at that workspace's root. Run from anywhere inside that workspace. If neither is set, the script reports the fallback and exports the current directory. Set `DOWNLOAD_ALL_LABS = False` to always export the current directory.
+  Paste the script into a notebook cell and run it. From `M4/ungraded_labs/M4_UGL_1`, it finds `M4` and creates `M4.zip` beside the notebook with the module's files and directory structure. The same layout works from `graded_labs`.
 
-  One visible subdirectory at the selected root gives the ZIP its name. With zero or multiple visible subdirectories, the defaults are `course_labs.zip` (workspace mode) and `lab.zip` (current-directory mode). The export skips hidden files and folders, symlinks, marked exports, and valid ZIPs with the two legacy default names. Keep exercise ZIP resources under other names. If the chosen output name is already taken by a file without this script's ZIP marker, move that file before exporting.
+  For other layouts, set `LAB_WORKSPACE_ROOT` or add a `.lab-workspace-root` marker to select the workspace. The script uses the current directory when it can't identify a workspace or when `DOWNLOAD_ALL_LABS = False`. For non-module exports, a single visible subdirectory supplies the ZIP name, with `course_labs.zip` and `lab.zip` as the defaults. It skips hidden items, symlinks, and previous exports. Move any unrelated file already using the output name before exporting.
 
 - `prepare.py`
   Visitor-friendly setup script. Its default assignment workflow first restores approved legacy parts and tidy archives, then creates the repo-level `.venv` and installs that assignment's requirements. User-created `.zip` and unmarked `.parts` files are left untouched unless `--restore-legacy-parts` is explicitly requested for immediate restoration or `--mark-legacy-parts` is used to approve later default restoration.

@@ -7,12 +7,14 @@ from pathlib import Path
 DOWNLOAD_ALL_LABS = True
 EXPORT_COMMENT = b"deeplearning.ai/tools/download.py"
 LAB_ZIP, WORKSPACE_ZIP = "lab.zip", "course_labs.zip"
+MODULE_NAME = re.compile(r"M[1-9][0-9]*")
 
 
 def workspace_root(cwd):
     override = os.environ.get("LAB_WORKSPACE_ROOT")
     selected = (cwd / Path(override).expanduser()).resolve(strict=True) if override else None
     home = Path.home().resolve()
+    module = None
     for candidate in (cwd, *cwd.parents):
         git = candidate / ".git"
         if candidate in (home, candidate.parent) or git.exists() or git.is_symlink():
@@ -20,13 +22,18 @@ def workspace_root(cwd):
         if selected == candidate:
             return candidate
         marker = candidate / ".lab-workspace-root"
-        if selected is None and not marker.is_symlink() and marker.is_file():
+        if selected is not None:
+            continue
+        if not marker.is_symlink() and marker.is_file():
             return candidate
+        if module is None and MODULE_NAME.fullmatch(candidate.name):
+            section = cwd.relative_to(candidate).parts[:1]
+            if section in (("graded_labs",), ("ungraded_labs",)):
+                module = candidate
     if selected is not None or candidate == cwd:
         raise ValueError("Workspace root must be at or above the current directory, "
                          "below any home, system root, or Git checkout boundary.")
-    print(f"Workspace root not identified. Exporting only {cwd}. Set LAB_WORKSPACE_ROOT to override.")
-    return cwd
+    return module
 
 
 def visible(path):
@@ -38,8 +45,7 @@ def is_export(path, *, legacy=False):
         return False
     try:
         with zipfile.ZipFile(path) as archive:
-            return archive.comment == EXPORT_COMMENT or (
-                legacy and path.name in (LAB_ZIP, WORKSPACE_ZIP))
+            return archive.comment == EXPORT_COMMENT or (legacy and path.name in (LAB_ZIP, WORKSPACE_ZIP))
     except zipfile.BadZipFile:
         return False
 
@@ -71,14 +77,19 @@ def write_archive(root, output):
 
 def main():
     cwd = Path.cwd().resolve()
-    root = workspace_root(cwd) if DOWNLOAD_ALL_LABS else cwd
-    name = WORKSPACE_ZIP if DOWNLOAD_ALL_LABS else LAB_ZIP
-    folders = [path.name for path in root.iterdir() if visible(path) and path.is_dir()]
+    workspace = workspace_root(cwd) if DOWNLOAD_ALL_LABS else None
+    root = workspace if workspace is not None else cwd
+    name = WORKSPACE_ZIP if workspace is not None else LAB_ZIP
+    folders = [root.name] if workspace is not None and MODULE_NAME.fullmatch(root.name) else [
+        path.name for path in root.iterdir() if visible(path) and path.is_dir()
+    ]
     if len(folders) == 1 and not re.search(r'[<>:"/\\|?*\x00-\x1f]', folders[0]):
         name = f"{folders[0]}.zip"
     output = cwd / name
     write_archive(root, output)
-    print(f"Created ZIP file: {output}")
+    if DOWNLOAD_ALL_LABS and workspace is None:
+        print("Workspace root not identified. Set LAB_WORKSPACE_ROOT for a workspace export.")
+    print(f"Created {output.name} from {root}")
 
 
 if __name__ == "__main__":
