@@ -1,0 +1,8 @@
+aisuite[openai]
+duckdb
+ipython
+pandas
+python-dotenv
+requests
+tavily-python
+wikipedia

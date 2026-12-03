@@ -1,5 +1,4 @@
 import os
-import re
 import tempfile
 import zipfile
 from pathlib import Path
@@ -7,33 +6,31 @@ from pathlib import Path
 DOWNLOAD_ALL_LABS = True
 EXPORT_COMMENT = b"deeplearning.ai/tools/download.py"
 LAB_ZIP, WORKSPACE_ZIP = "lab.zip", "course_labs.zip"
-MODULE_NAME = re.compile(r"M[1-9][0-9]*")
+LAB_SECTIONS = {"graded_labs", "ungraded_labs"}
 
 
-def workspace_root(cwd):
+def workspace_root(cwd, module):
     override = os.environ.get("LAB_WORKSPACE_ROOT")
     selected = (cwd / Path(override).expanduser()).resolve(strict=True) if override else None
     home = Path.home().resolve()
-    module = None
+    detected = None
     for candidate in (cwd, *cwd.parents):
         git = candidate / ".git"
         if candidate in (home, candidate.parent) or git.exists() or git.is_symlink():
             break
         if selected == candidate:
             return candidate
-        marker = candidate / ".lab-workspace-root"
         if selected is not None:
             continue
+        marker = candidate / ".lab-workspace-root"
         if not marker.is_symlink() and marker.is_file():
             return candidate
-        if module is None and MODULE_NAME.fullmatch(candidate.name):
-            section = cwd.relative_to(candidate).parts[:1]
-            if section in (("graded_labs",), ("ungraded_labs",)):
-                module = candidate
+        if candidate == module:
+            detected = candidate
     if selected is not None or candidate == cwd:
         raise ValueError("Workspace root must be at or above the current directory, "
                          "below any home, system root, or Git checkout boundary.")
-    return module
+    return detected
 
 
 def visible(path):
@@ -77,14 +74,15 @@ def write_archive(root, output):
 
 def main():
     cwd = Path.cwd().resolve()
-    workspace = workspace_root(cwd) if DOWNLOAD_ALL_LABS else None
+    module = next((p.parent for p in (cwd, *cwd.parents) if p.name in LAB_SECTIONS), None)
+    workspace = workspace_root(cwd, module) if DOWNLOAD_ALL_LABS else None
     root = workspace if workspace is not None else cwd
     name = WORKSPACE_ZIP if workspace is not None else LAB_ZIP
-    folders = [root.name] if workspace is not None and MODULE_NAME.fullmatch(root.name) else [
+    names = [root.name] if workspace is not None and workspace == module else [
         path.name for path in root.iterdir() if visible(path) and path.is_dir()
     ]
-    if len(folders) == 1 and not re.search(r'[<>:"/\\|?*\x00-\x1f]', folders[0]):
-        name = f"{folders[0]}.zip"
+    if len(names) == 1 and not any(c in '<>:"/\\|?*' or ord(c) < 32 for c in names[0]):
+        name = f"{names[0]}.zip"
     output = cwd / name
     write_archive(root, output)
     if DOWNLOAD_ALL_LABS and workspace is None:

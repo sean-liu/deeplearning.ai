@@ -12,6 +12,7 @@ Programming assignments, notes, and helper scripts for courses on deeplearning.a
 - [Agentic AI](./agentic_ai/)
   - [2. Reflection Design Pattern](./agentic_ai/module_2/)
   - [3. Tool Use](./agentic_ai/module_3/)
+  - [4. Practical Tips for Building Agentic AI](./agentic_ai/module_4/)
 
 ## Structure
 
@@ -137,7 +138,7 @@ jupyter notebook
 The `tools/` folder is mainly for repository maintenance. It is useful to you first, and secondarily to anyone cloning the repo who wants to manage or export the course files in the same way.
 
 - `download.py`
-  Paste the script into a notebook cell and run it. From `M4/ungraded_labs/M4_UGL_1`, it finds `M4` and creates `M4.zip` beside the notebook with the module's files and directory structure. The same layout works from `graded_labs`.
+  Paste the script into a notebook cell and run it. The script uses the parent of the closest `graded_labs` or `ungraded_labs` directory as the module root and names the ZIP after that root. From `M4/ungraded_labs/M4_UGL_1`, it creates `M4.zip` beside the notebook with the module's files and directory structure.
 
   For other layouts, set `LAB_WORKSPACE_ROOT` or add a `.lab-workspace-root` marker to select the workspace. The script uses the current directory when it can't identify a workspace or when `DOWNLOAD_ALL_LABS = False`. For non-module exports, a single visible subdirectory supplies the ZIP name, with `course_labs.zip` and `lab.zip` as the defaults. It skips hidden items, symlinks, and previous exports. Move any unrelated file already using the output name before exporting.
 
