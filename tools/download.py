@@ -17,7 +17,9 @@ def workspace_root(cwd, module):
     for candidate in (cwd, *cwd.parents):
         git = candidate / ".git"
         if candidate in (home, candidate.parent) or git.exists() or git.is_symlink():
-            break
+            if candidate == cwd or selected is not None:
+                break
+            return detected
         if selected == candidate:
             return candidate
         if selected is not None:
@@ -27,10 +29,8 @@ def workspace_root(cwd, module):
             return candidate
         if candidate == module:
             detected = candidate
-    if selected is not None or candidate == cwd:
-        raise ValueError("Workspace root must be at or above the current directory, "
-                         "below any home, system root, or Git checkout boundary.")
-    return detected
+    raise ValueError("Workspace root must be at or above the current directory, "
+                     "below any home, system root, or Git checkout boundary.")
 
 
 def visible(path):
