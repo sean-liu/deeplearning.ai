@@ -138,7 +138,7 @@ jupyter notebook
 The `tools/` folder is mainly for repository maintenance. It is useful to you first, and secondarily to anyone cloning the repo who wants to manage or export the course files in the same way.
 
 - `download.py`
-  Save your notebook, add a separate code cell for the exporter, and paste and run the script there. The script uses the parent of the closest `graded_labs` or `ungraded_labs` directory as the module root and names the ZIP after that root. From `M4/ungraded_labs/M4_UGL_1`, it creates `M4.zip` beside the notebook with the module's files and directory structure.
+  Save your notebook, then paste the script at the end of an editable demo cell on a new, unindented line. Keep the demo code above it. A separate code cell also works when the course allows one. The script uses the parent of the closest `graded_labs` or `ungraded_labs` directory as the module root and names the ZIP after that root. From `M4/ungraded_labs/M4_UGL_1`, it creates `M4.zip` beside the notebook with the module's files and directory structure.
 
   For other layouts, set `LAB_WORKSPACE_ROOT` or add a `.lab-workspace-root` marker to select the workspace. The script uses the current directory when it can't identify a workspace or when `DOWNLOAD_ALL_LABS = False`. For non-module exports, a single visible subdirectory supplies the ZIP name, with `course_labs.zip` and `lab.zip` as the defaults. It skips hidden items, symlinks, and previous exports. Move any unrelated file already using the output name before exporting.
 
