@@ -1,6 +1,6 @@
 # Agentic AI Module 3 · Tool Use and Reflective Agents Assignment
 
-This folder contains the `C1M3_Assignment.ipynb` course assignment and its grading helpers. The repository also contains the [GL-M3 lab](../tool_use_and_reflective_agents/).
+This folder contains the `C1M3_Assignment.ipynb` course assignment and its grading helpers.
 
 From the repository root, prepare the assignment.
 
