@@ -1,6 +1,0 @@
-aisuite[openai]
-ipython
-python-dotenv
-requests
-tavily-python
-wikipedia
