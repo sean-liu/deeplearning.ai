@@ -1,0 +1,7 @@
+aisuite[openai]
+dlai-grader
+ipython
+python-dotenv
+requests
+tavily-python
+wikipedia

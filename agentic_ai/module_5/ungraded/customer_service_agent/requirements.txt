@@ -1,0 +1,6 @@
+duckdb
+ipython
+openai
+pandas
+python-dotenv
+tinydb

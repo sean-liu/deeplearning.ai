@@ -1,0 +1,8 @@
+aisuite[openai]
+ipython
+openai
+pandas
+pillow
+python-dotenv
+requests
+tavily-python

@@ -13,6 +13,7 @@ Programming assignments, notes, and helper scripts for courses on deeplearning.a
   - [2. Reflection Design Pattern](./agentic_ai/module_2/)
   - [3. Tool Use](./agentic_ai/module_3/)
   - [4. Practical Tips for Building Agentic AI](./agentic_ai/module_4/)
+  - [5. Patterns for Highly Autonomous Agents](./agentic_ai/module_5/)
 
 ## Structure
 
