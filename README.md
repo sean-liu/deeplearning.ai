@@ -40,6 +40,7 @@ deep_learning_specialization/
 
 tools/
   download.py
+  restore_model.py
   generate_requirements.py
   prepare.py
   tidy.py
@@ -142,6 +143,15 @@ The `tools/` folder is mainly for repository maintenance. It is useful to you fi
   Save your notebook, then paste the script at the end of an editable demo cell on a new, unindented line. Keep the demo code above it. A separate code cell also works when the course allows one. The script uses the parent of the closest `graded_labs` or `ungraded_labs` directory as the module root and names the ZIP after that root. From `M4/ungraded_labs/M4_UGL_1`, it creates `M4.zip` beside the notebook with the module's files and directory structure.
 
   For other layouts, set `LAB_WORKSPACE_ROOT` or add a `.lab-workspace-root` marker to select the workspace. The script uses the current directory when it can't identify a workspace or when `DOWNLOAD_ALL_LABS = False`. For non-module exports, a single visible subdirectory supplies the ZIP name, with `course_labs.zip` and `lab.zip` as the defaults. It skips hidden items, symlinks, and previous exports. Move any unrelated file already using the output name before exporting.
+
+  In the Context Engineering examples, the exporter replaces the verified Qwen2.5-Coder-1.5B-Instruct weight under `llm_model/` with `model-weights.json`. It keeps the configuration, tokenizer, and license in the ZIP. Other or modified weights are kept with the Lab.
+
+- `restore_model.py`
+  Restores a model on demand from the Hugging Face revision pinned in `model-weights.json`. After extracting the ZIP, pass the model directory containing that file. The tool checks the downloaded size and SHA-256 before saving the weight alongside the configuration.
+
+  ```bash
+  python3 tools/restore_model.py /path/to/lab/llm_model/Qwen2.5-Coder-1.5B-Instruct
+  ```
 
 - `prepare.py`
   Visitor-friendly setup script. Its default assignment workflow first restores approved legacy parts and tidy archives, then creates the repo-level `.venv` and installs that assignment's requirements. User-created `.zip` and unmarked `.parts` files are left untouched unless `--restore-legacy-parts` is explicitly requested for immediate restoration or `--mark-legacy-parts` is used to approve later default restoration.

@@ -5,3 +5,4 @@ __pycache__/
 .DS_Store
 
 /test.ipynb
+**/llm_model/Qwen2.5-Coder-1.5B-Instruct/model.safetensors
