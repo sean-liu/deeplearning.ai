@@ -144,7 +144,7 @@ The `tools/` folder is mainly for repository maintenance. It is useful to you fi
 
   For other layouts, set `LAB_WORKSPACE_ROOT` or add a `.lab-workspace-root` marker to select the workspace. The script uses the current directory when it can't identify a workspace or when `DOWNLOAD_ALL_LABS = False`. For non-module exports, a single visible subdirectory supplies the ZIP name, with `course_labs.zip` and `lab.zip` as the defaults. It skips hidden items, symlinks, and previous exports. Move any unrelated file already using the output name before exporting.
 
-  In the Context Engineering examples, the exporter replaces the verified Qwen2.5-Coder-1.5B-Instruct weight under `llm_model/` with `model-weights.json`. It keeps the configuration, tokenizer, and license in the ZIP. Other or modified weights are kept with the Lab.
+  In the Context Engineering examples, the exporter replaces `llm_model/Qwen2.5-Coder-1.5B-Instruct/model.safetensors` with `model-weights.json` based on the path alone. The manifest points to the pinned public Qwen weight, which can differ from the course copy. The ZIP keeps the configuration, tokenizer, license, and weights at other paths.
 
 - `restore_model.py`
   Restores a model on demand from the Hugging Face revision pinned in `model-weights.json`. After extracting the ZIP, pass the model directory containing that file. The tool checks the downloaded size and SHA-256 before saving the weight alongside the configuration.

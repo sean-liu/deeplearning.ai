@@ -1,6 +1,5 @@
 def _export_deeplearning_lab():
     # Keep exporter names local when this script is pasted into a notebook.
-    import hashlib
     import json
     import os
     import tempfile
@@ -10,8 +9,9 @@ def _export_deeplearning_lab():
     DOWNLOAD_ALL_LABS = True
     EXPORT_COMMENT = b"deeplearning.ai/tools/download.py"
     LAB_ZIP, WORKSPACE_ZIP = "lab.zip", "course_labs.zip"
+    model_name = "Qwen2.5-Coder-1.5B-Instruct"
     model = {
-        "repo_id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+        "repo_id": f"Qwen/{model_name}",
         "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
         "filename": "model.safetensors",
         "size": 3087467144,
@@ -55,15 +55,6 @@ def _export_deeplearning_lab():
     def raise_walk_error(error):
         raise error
 
-    def matches_model(path):
-        if not path.is_file() or not visible(path) or path.stat().st_size != model["size"]:
-            return False
-        digest = hashlib.sha256()
-        with path.open("rb") as stream:
-            for block in iter(lambda: stream.read(1024 * 1024), b""):
-                digest.update(block)
-        return digest.hexdigest() == model["sha256"]
-
     try:
         cwd = Path.cwd().resolve()
         sections = {"graded_labs", "ungraded_labs"}
@@ -87,9 +78,9 @@ def _export_deeplearning_lab():
                 for directory, dirs, files in os.walk(root, onerror=raise_walk_error):
                     directory = Path(directory)
                     dirs[:] = [name for name in dirs if visible(directory / name)]
-                    if (directory.parent.name, directory.name) == ("llm_model", model["repo_id"].split("/")[1]):
+                    if directory.parts[-2:] == ("llm_model", model_name):
                         weight = directory / model["filename"]
-                        if matches_model(weight):
+                        if visible(weight) and weight.is_file():
                             marker = (directory / manifest).relative_to(root).as_posix()
                             archive.writestr(marker, json.dumps(model, indent=2) + "\n")
                             files = [name for name in files if name not in (weight.name, manifest)]
