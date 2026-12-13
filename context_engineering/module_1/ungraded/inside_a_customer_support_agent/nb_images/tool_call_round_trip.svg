@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 680" width="1120" height="544">
+
+  <defs>
+    <style>
+      .ttl  { font-family: Poppins, Montserrat, 'Helvetica Neue', Arial, sans-serif; font-weight: 700; fill: #111111; }
+      .mono { font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #111111; }
+      .dim  { fill: #555555; }
+      .ink  { fill: #111111; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="680" fill="#FFFFFF"/>
+
+  <text class="ttl" x="60" y="72" font-size="42">One tool call, start to finish</text>
+
+  <!-- ============================ AGENT ============================ -->
+  <text class="mono" x="60" y="132" font-size="22">Agent</text>
+  <rect x="60" y="150" width="210" height="410" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <text class="mono" x="165" y="315" font-size="16" text-anchor="middle">reads the definition</text>
+  <text class="mono" x="165" y="370" font-size="16" text-anchor="middle">sends arguments</text>
+  <text class="mono" x="165" y="425" font-size="16" text-anchor="middle">reads the result</text>
+
+  <!-- ============================= TOOL ============================= -->
+  <rect x="1070" y="128" width="120" height="40" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <text class="mono" x="1130" y="156" font-size="20" text-anchor="middle">Tool</text>
+  <rect x="1070" y="168" width="270" height="392" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <rect x="1095" y="198" width="220" height="48" fill="#FFDAD2" stroke="#FF5534" stroke-width="2.5"/>
+  <text class="mono" x="1205" y="229" font-size="19" text-anchor="middle">refund_order</text>
+  <text class="mono" x="1205" y="345" font-size="18" text-anchor="middle">validates input</text>
+  <text class="mono" x="1205" y="400" font-size="18" text-anchor="middle">does the work</text>
+  <text class="mono" x="1205" y="455" font-size="18" text-anchor="middle">builds output</text>
+
+  <!-- ========================= 1. TOOL INPUT ======================== -->
+  <text class="mono" x="330" y="190" font-size="21">Tool Input</text>
+
+  <rect x="272" y="238" width="30" height="8" class="ink"/>
+  <polygon points="302,226 326,242 302,258" class="ink"/>
+  <rect x="1014" y="238" width="28" height="8" class="ink"/>
+  <polygon points="1042,226 1066,242 1042,258" class="ink"/>
+
+  <rect x="330" y="210" width="680" height="64" fill="#FFDAD2" stroke="#FF5534" stroke-width="2.5"/>
+  <text class="mono" x="352" y="249" font-size="19">{"order_id": "1020"}</text>
+
+  <text class="mono dim" x="330" y="304" font-size="17">validated against RefundOrderInput before anything runs</text>
+
+  <!-- ======================== 2. TOOL OUTPUT ======================== -->
+  <text class="mono" x="330" y="352" font-size="21">Tool Output</text>
+
+  <rect x="296" y="436" width="30" height="8" class="ink"/>
+  <polygon points="296,424 272,440 296,456" class="ink"/>
+  <rect x="1038" y="436" width="28" height="8" class="ink"/>
+  <polygon points="1038,424 1014,440 1038,456" class="ink"/>
+
+  <rect x="330" y="372" width="680" height="136" fill="#CCE7DF" stroke="#00855D" stroke-width="2.5"/>
+  <text class="mono" x="352" y="416" font-size="19">{"success": true,</text>
+  <text class="mono" x="352" y="448" font-size="19"> "message": "Order 1020 refunded on 2026-08-10.",</text>
+  <text class="mono" x="352" y="480" font-size="19"> "order": { ... }}</text>
+
+  <text class="mono dim" x="330" y="538" font-size="17">shaped by RefundOrderOutput, then added to the context</text>
+
+  <!-- ============================ footer ============================ -->
+  <rect x="60" y="590" width="1280" height="56" fill="#111111" stroke="#111111" stroke-width="2.5"/>
+  <text font-family="Roboto Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#FFFFFF" x="700" y="625" font-size="20" text-anchor="middle">Every tool the agent calls repeats this exchange, once per call.</text>
+
+</svg>
