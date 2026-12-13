@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 460" width="1120" height="368">
+
+  <defs>
+    <style>
+      .mono { font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #111111; }
+      .dim  { fill: #555555; }
+      .ink  { fill: #111111; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="460" fill="#FFFFFF"/>
+
+  <!-- ===================== 1. DATA SOURCES ====================== -->
+  <rect x="60" y="30" width="200" height="40" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <text class="mono" x="160" y="58" font-size="18" text-anchor="middle">1  Data Sources</text>
+  <rect x="60" y="70" width="275" height="360" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+
+  <rect x="82" y="185" width="231" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+  <text class="mono" x="197" y="217" font-size="15" text-anchor="middle">customer orders</text>
+  <rect x="82" y="263" width="231" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+  <text class="mono" x="197" y="285" font-size="15" text-anchor="middle">refund policies</text>
+  <text class="mono dim" x="197" y="304" font-size="13" text-anchor="middle">v1   v2   v3</text>
+
+  <rect x="341" y="246" width="24" height="8" class="ink"/>
+  <polygon points="365,234 389,250 365,266" class="ink"/>
+
+  <!-- ========================= 2. TOOLS ========================= -->
+  <rect x="395" y="30" width="130" height="40" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <text class="mono" x="460" y="58" font-size="18" text-anchor="middle">2  Tools</text>
+  <rect x="395" y="70" width="275" height="360" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+
+  <rect x="417" y="146" width="231" height="52" fill="#FFDAD2" stroke="#FF5534" stroke-width="2"/>
+  <text class="mono" x="516" y="178" font-size="15" text-anchor="middle">search_policies</text>
+
+  <g transform="translate(636, 172) scale(0.55)">
+    <path d="M -32 -30 Q -18 -20 -2 -8 L 46 24 L 0 2 Q -20 -10 -38 -16 Z" fill="#111111"/>
+    <path d="M -32 30 Q -18 20 -2 8 L 46 -24 L 0 -2 Q -20 10 -38 16 Z" fill="#111111"/>
+    <circle cx="-34" cy="-22" r="11" fill="none" stroke="#111111" stroke-width="6"/>
+    <circle cx="-34" cy="22" r="11" fill="none" stroke="#111111" stroke-width="6"/>
+    <circle cx="0" cy="0" r="5" fill="#FFDAD2"/>
+  </g>
+
+  <rect x="417" y="224" width="231" height="52" fill="#FFDAD2" stroke="#FF5534" stroke-width="2"/>
+  <text class="mono" x="532" y="256" font-size="15" text-anchor="middle">order_lookup</text>
+  <rect x="417" y="302" width="231" height="52" fill="#FFDAD2" stroke="#FF5534" stroke-width="2"/>
+  <text class="mono" x="532" y="334" font-size="15" text-anchor="middle">refund_order</text>
+
+  <text class="mono dim" x="532" y="388" font-size="13" text-anchor="middle">tools can carry hooks</text>
+
+  <rect x="676" y="246" width="24" height="8" class="ink"/>
+  <polygon points="700,234 724,250 700,266" class="ink"/>
+
+  <!-- ========================= 3. AGENT ========================= -->
+  <rect x="730" y="30" width="130" height="40" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <text class="mono" x="795" y="58" font-size="18" text-anchor="middle">3  Agent</text>
+  <rect x="730" y="70" width="275" height="360" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+
+  <rect x="752" y="185" width="231" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+  <text class="mono" x="867" y="217" font-size="15" text-anchor="middle">Model</text>
+  <rect x="752" y="263" width="231" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+  <text class="mono" x="867" y="295" font-size="15" text-anchor="middle">Harness</text>
+
+  <rect x="1011" y="246" width="24" height="8" class="ink"/>
+  <polygon points="1035,234 1059,250 1035,266" class="ink"/>
+
+  <!-- ======================== 4. RUN IT ========================= -->
+  <rect x="1065" y="30" width="140" height="40" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <text class="mono" x="1135" y="58" font-size="18" text-anchor="middle">4  Run It</text>
+  <rect x="1065" y="70" width="275" height="360" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+
+  <rect x="1087" y="99" width="231" height="66" fill="#FFEAB2" stroke="#FFB800" stroke-width="2"/>
+  <text class="mono" x="1202" y="137" font-size="15" text-anchor="middle">User makes a request</text>
+
+  <rect x="1198" y="165" width="8" height="28" class="ink"/>
+  <polygon points="1189,193 1202,217 1215,193" class="ink"/>
+
+  <rect x="1087" y="217" width="231" height="66" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+  <text class="mono" x="1202" y="245" font-size="15" text-anchor="middle">Agent executes and</text>
+  <text class="mono" x="1202" y="268" font-size="15" text-anchor="middle">processes the request</text>
+
+  <rect x="1198" y="283" width="8" height="28" class="ink"/>
+  <polygon points="1189,311 1202,335 1215,311" class="ink"/>
+
+  <rect x="1087" y="335" width="231" height="66" fill="#FFCCFF" stroke="#FF00FF" stroke-width="2"/>
+  <text class="mono" x="1202" y="373" font-size="15" text-anchor="middle">Outcome</text>
+
+</svg>
