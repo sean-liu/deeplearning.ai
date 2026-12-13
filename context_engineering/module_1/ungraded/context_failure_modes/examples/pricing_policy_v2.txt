@@ -1,0 +1,14 @@
+[DOCUMENT: NovaCloud Pricing Standard v2.0 - EFFECTIVE DATE: JAN 2026]
+
+1. Compute Instances
+   - "Nexus-Core" (General Purpose): 500 Credits/hour.
+   - "Apex-AI" (GPU Optimized): 1200 Credits/hour.
+   - "Citadel-Secure" (Gov/Banking): 800 Credits/hour.
+
+2. Bandwidth
+   - First 1 TB is free.
+   - Overage is charged at 15 Credits per GB.
+
+3. Discounts
+   - No discounts are available for monthly billing.
+   - 10% discount applies ONLY to annual upfront payments.

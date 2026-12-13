@@ -1,0 +1,21 @@
+[DOCUMENT: NovaCloud Pricing Standard v1.0 - EFFECTIVE DATE: Oct 2025]
+
+1. Compute Instances
+   - "Nexus-Core" (General Purpose): 500 Credits/hour.
+   - "Apex-AI" (GPU Optimized): 1200 Credits/hour.
+   - "Outpost-Core" (General Purpose): 250 Credits/hour.
+   - "Citadel-Secure" (Gov/Banking): 700 Credits/hour.
+
+Effective Jan 2026, the "Outpost-Core" region will be deprecated due to hardware end-of-life.
+
+A. Migration Status
+   - All existing Outpost workloads will be physically migrated to the "Nexus-Core" data center.
+
+B. Billing Implications
+   - Users will no longer be charged the Outpost rate.
+   - All migrated instances will be billed at the "Nexus-Core" hourly rate.
+
+Please inform customers that their Outpost instances will technically be Nexus instances in future.
+
+2. Bandwidth
+   - UNLIMITED Bandwidth for all users.

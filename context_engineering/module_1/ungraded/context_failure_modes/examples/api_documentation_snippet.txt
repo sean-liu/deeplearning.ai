@@ -1,0 +1,12 @@
+[API REFERENCE: provisioning_endpoint]
+
+POST /api/v1/instances/create
+{
+  "region": "string", (Required: 'nexus', 'apex', 'citadel')
+  "tier": "string",
+  "image": "ubuntu-22.04"
+}
+
+Response Codes:
+200: Success
+403: Compliance Violation (If Gov data is sent to non-Gov region)

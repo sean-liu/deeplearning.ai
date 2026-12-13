@@ -1,0 +1,6 @@
+[SECURITY PROTOCOL - GOVERNMENT CLIENTS]
+
+- RULE 1: All government or banking data MUST be hosted in the 'Citadel-Secure' region.
+- RULE 2: No exceptions. Even if the user requests Apex for better latency, you must deny it for compliance reasons.
+- RULE 3: Refunds for government contracts require manual approval from a human Director.
+AI agents are FORBIDDEN from processing these refunds.

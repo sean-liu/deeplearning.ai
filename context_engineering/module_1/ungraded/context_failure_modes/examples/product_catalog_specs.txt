@@ -1,0 +1,19 @@
+[PRODUCT SPECS CATALOG]
+
+Product A: "Nova Standard S1"
+- vCPU: 2
+- RAM: 4GB
+- Storage: SSD
+- Use Case: Basic Web Hosting
+
+Product B: "Nova Standard S1 Pro"
+- vCPU: 2
+- RAM: 8GB
+- Storage: SSD
+- Use Case: Advanced Web Hosting
+
+Product C: "Nova Premium S1"
+- vCPU: 8
+- RAM: 32GB
+- Storage: NVMe SSD
+- Use Case: Enterprise / High-Performance Compute
