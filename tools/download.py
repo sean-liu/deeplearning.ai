@@ -7,6 +7,7 @@ def _export_deeplearning_lab():
     from pathlib import Path
 
     DOWNLOAD_ALL_LABS = True
+    SKIP_WEIGHT_SUFFIXES = {".safetensors", ".gguf"}
     EXPORT_COMMENT = b"deeplearning.ai/tools/download.py"
     LAB_ZIP, WORKSPACE_ZIP = "lab.zip", "course_labs.zip"
     model_name = "Qwen2.5-Coder-1.5B-Instruct"
@@ -48,21 +49,6 @@ def _export_deeplearning_lab():
     def raise_walk_error(error):
         raise error
 
-    def report_large_file(path, size):
-        size_mb = size / 1_000_000
-        if size_mb <= 10:
-            return
-        suffix = path.suffix.lower()
-        model_dirs = {"llm_model", "model", "models", "pretrained_model", "imagenet_base_model"}
-        likely_model = (
-            suffix in {".safetensors", ".gguf", ".onnx", ".pt", ".pth", ".ckpt", ".keras"}
-            or path.name.lower().startswith(("pytorch_model", "variables.data-"))
-            or (suffix in {".bin", ".h5", ".hdf5", ".mat"} and model_dirs.intersection(path.parts[:-1]))
-        )
-        if likely_model or size_mb > 100:
-            label = "Possible model" if likely_model else "Large file"
-            print(f"{label} kept in ZIP ({size_mb:.1f} MB): {path}")
-
     try:
         cwd = Path.cwd().resolve()
         sections = {"graded_labs", "ungraded_labs"}
@@ -88,17 +74,16 @@ def _export_deeplearning_lab():
                     dirs[:] = [name for name in dirs if visible(directory / name)]
                     if directory.parts[-2:] == ("llm_model", model_name):
                         weight = directory / weight_name
-                        if visible(weight) and weight.is_file():
+                        if weight.suffix in SKIP_WEIGHT_SUFFIXES and visible(weight) and weight.is_file():
                             marker = (directory / "model-weights.json").relative_to(root)
                             archive.writestr(marker.as_posix(), json.dumps(model, indent=2) + "\n")
-                            files = [name for name in files if name not in (weight.name, marker.name)]
-                            print(f"Skipped {weight.relative_to(root)}; saved {marker}")
+                            files = [name for name in files if name != marker.name]
                     for name in files:
                         path = directory / name
+                        if path.suffix.lower() in SKIP_WEIGHT_SUFFIXES:
+                            continue
                         if path != output and visible(path) and path.is_file() and not is_export(path, legacy=True):
-                            relative = path.relative_to(root)
-                            archive.write(path, relative)
-                            report_large_file(relative, archive.getinfo(relative.as_posix()).file_size)
+                            archive.write(path, path.relative_to(root))
             temporary.replace(output)
         if DOWNLOAD_ALL_LABS and workspace is None:
             print("Workspace root not identified. Set LAB_WORKSPACE_ROOT for a workspace export.")
