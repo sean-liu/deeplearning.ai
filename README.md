@@ -146,6 +146,8 @@ The `tools/` folder is mainly for repository maintenance. It is useful to you fi
 
   In the Context Engineering examples, the exporter replaces `llm_model/Qwen2.5-Coder-1.5B-Instruct/model.safetensors` with `model-weights.json` based on the path alone. The manifest points to the pinned public Qwen weight, which can differ from the course copy. The ZIP keeps the configuration, tokenizer, license, and weights at other paths.
 
+  The exporter reports possible model files over 10 MB based on their format, name, or directory. It reports other files over 100 MB by size. Both stay in the ZIP.
+
 - `restore_model.py`
   Restores a model on demand from the Hugging Face revision pinned in `model-weights.json`. After extracting the ZIP, pass the model directory containing that file. The tool checks the downloaded size and SHA-256 before saving the weight alongside the configuration.
 

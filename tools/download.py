@@ -48,6 +48,21 @@ def _export_deeplearning_lab():
     def raise_walk_error(error):
         raise error
 
+    def report_large_file(path, size):
+        size_mb = size / 1_000_000
+        if size_mb <= 10:
+            return
+        suffix = path.suffix.lower()
+        model_dirs = {"llm_model", "model", "models", "pretrained_model", "imagenet_base_model"}
+        likely_model = (
+            suffix in {".safetensors", ".gguf", ".onnx", ".pt", ".pth", ".ckpt", ".keras"}
+            or path.name.lower().startswith(("pytorch_model", "variables.data-"))
+            or (suffix in {".bin", ".h5", ".hdf5", ".mat"} and model_dirs.intersection(path.parts[:-1]))
+        )
+        if likely_model or size_mb > 100:
+            label = "Possible model" if likely_model else "Large file"
+            print(f"{label} kept in ZIP ({size_mb:.1f} MB): {path}")
+
     try:
         cwd = Path.cwd().resolve()
         sections = {"graded_labs", "ungraded_labs"}
@@ -81,7 +96,9 @@ def _export_deeplearning_lab():
                     for name in files:
                         path = directory / name
                         if path != output and visible(path) and path.is_file() and not is_export(path, legacy=True):
-                            archive.write(path, path.relative_to(root))
+                            relative = path.relative_to(root)
+                            archive.write(path, relative)
+                            report_large_file(relative, archive.getinfo(relative.as_posix()).file_size)
             temporary.replace(output)
         if DOWNLOAD_ALL_LABS and workspace is None:
             print("Workspace root not identified. Set LAB_WORKSPACE_ROOT for a workspace export.")
