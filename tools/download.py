@@ -10,33 +10,26 @@ def _export_deeplearning_lab():
     EXPORT_COMMENT = b"deeplearning.ai/tools/download.py"
     LAB_ZIP, WORKSPACE_ZIP = "lab.zip", "course_labs.zip"
     model_name = "Qwen2.5-Coder-1.5B-Instruct"
-    model = {
-        "repo_id": f"Qwen/{model_name}",
-        "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
-        "filename": "model.safetensors",
-        "size": 3087467144,
-        "sha256": "c1b9b30e907950516ba3c646bdf570d8084c25a6410a0cdca80cf04b11bc13a8",
-    }
-    manifest = "model-weights.json"
+    weight_name = "model.safetensors"
+    model = dict(
+        repo_id=f"Qwen/{model_name}", revision="2e1fd397ee46e1388853d2af2c993145b0f1098a",
+        filename=weight_name, size=3087467144,
+        sha256="c1b9b30e907950516ba3c646bdf570d8084c25a6410a0cdca80cf04b11bc13a8",
+    )
 
     def workspace_root(cwd, module):
         override = os.environ.get("LAB_WORKSPACE_ROOT")
         selected = (cwd / Path(override).expanduser()).resolve(strict=True) if override else None
         home = Path.home().resolve()
-        detected = None
         for candidate in (cwd, *cwd.parents):
             git = candidate / ".git"
             if candidate in (home, candidate.parent) or git.exists() or git.is_symlink():
-                if candidate == cwd or selected is not None:
-                    break
-                return detected
+                if candidate != cwd and selected is None:
+                    return module if module is not None and candidate in module.parents else None
+                break
             marker = candidate / ".lab-workspace-root"
-            if selected == candidate or (
-                selected is None and not marker.is_symlink() and marker.is_file()
-            ):
+            if selected == candidate or (selected is None and not marker.is_symlink() and marker.is_file()):
                 return candidate
-            if candidate == module:
-                detected = candidate
         raise ValueError("Workspace root must be at or above the current directory, "
                          "below any home, system root, or Git checkout boundary.")
 
@@ -62,7 +55,7 @@ def _export_deeplearning_lab():
         workspace = workspace_root(cwd, module) if DOWNLOAD_ALL_LABS else None
         root = workspace if workspace is not None else cwd
         name = WORKSPACE_ZIP if workspace is not None else LAB_ZIP
-        names = [root.name] if workspace is not None and workspace == module else [
+        names = [root.name] if root == module else [
             path.name for path in root.iterdir() if visible(path) and path.is_dir()
         ]
         if len(names) == 1 and not any(c in '<>:"/\\|?*' or ord(c) < 32 for c in names[0]):
@@ -79,11 +72,11 @@ def _export_deeplearning_lab():
                     directory = Path(directory)
                     dirs[:] = [name for name in dirs if visible(directory / name)]
                     if directory.parts[-2:] == ("llm_model", model_name):
-                        weight = directory / model["filename"]
+                        weight = directory / weight_name
                         if visible(weight) and weight.is_file():
-                            marker = (directory / manifest).relative_to(root).as_posix()
-                            archive.writestr(marker, json.dumps(model, indent=2) + "\n")
-                            files = [name for name in files if name not in (weight.name, manifest)]
+                            marker = (directory / "model-weights.json").relative_to(root)
+                            archive.writestr(marker.as_posix(), json.dumps(model, indent=2) + "\n")
+                            files = [name for name in files if name not in (weight.name, marker.name)]
                             print(f"Skipped {weight.relative_to(root)}; saved {marker}")
                     for name in files:
                         path = directory / name
