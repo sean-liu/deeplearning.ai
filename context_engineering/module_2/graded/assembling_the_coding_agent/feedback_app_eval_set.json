@@ -1,0 +1,62 @@
+[
+  {
+    "query": "What are the layers a request passes through in this Flask app, from HTTP down to the database?",
+    "relevant_paths": ["feedback_app/docs/architecture.md"]
+  },
+  {
+    "query": "What four steps does the intake pipeline run after a feedback submission is validated?",
+    "relevant_paths": ["feedback_app/docs/architecture.md"]
+  },
+  {
+    "query": "Why does a shipping complaint without an order reference stay in the standard queue instead of being escalated?",
+    "relevant_paths": ["feedback_app/docs/customer_support_process.md"]
+  },
+  {
+    "query": "What happens to escalation alerts during a maintenance window?",
+    "relevant_paths": ["feedback_app/docs/customer_support_process.md", "feedback_app/docs/deployment.md"]
+  },
+  {
+    "query": "What is the recommended project structure for contributing new code to this app, and where do triage rule keyword lists live?",
+    "relevant_paths": ["feedback_app/CONTRIBUTING.md"]
+  },
+  {
+    "query": "What changed about the immediate-alert urgency threshold in version 1.3.0, and was it reverted?",
+    "relevant_paths": ["feedback_app/CHANGELOG.md"]
+  },
+  {
+    "query": "What environment variables must a production deployment set at minimum?",
+    "relevant_paths": ["feedback_app/docs/deployment.md"]
+  },
+  {
+    "query": "What are the steps to set up this application for local development?",
+    "relevant_paths": ["feedback_app/README.md", "feedback_app/CONTRIBUTING.md"]
+  },
+  {
+    "query": "What kind of feedback triggers the safety hazard rule, and what urgency does it assign?",
+    "relevant_paths": ["feedback_app/app/services/triage/rules/safety.py"]
+  },
+  {
+    "query": "How does the app decide whether a customer's message counts as suspected fraud?",
+    "relevant_paths": ["feedback_app/app/services/triage/rules/fraud.py"]
+  },
+  {
+    "query": "What method does the escalation policy expose to decide whether a feedback item should be escalated?",
+    "relevant_paths": ["feedback_app/app/services/escalation_policy.py"]
+  },
+  {
+    "query": "What does the notification service check before deciding an escalation needs an immediate alert?",
+    "relevant_paths": ["feedback_app/app/services/notifications.py"]
+  },
+  {
+    "query": "How does the app decide whether a repeated billing complaint should be classified as high urgency?",
+    "relevant_paths": ["feedback_app/app/services/triage/rules/billing.py"]
+  },
+  {
+    "query": "When two triage rules produce the same severity for a submission, which one wins?",
+    "relevant_paths": ["feedback_app/app/services/triage/engine.py"]
+  },
+  {
+    "query": "The support-process doc says high-urgency billing problems are always escalated — where in the code is that rule actually implemented?",
+    "relevant_paths": ["feedback_app/docs/customer_support_process.md", "feedback_app/app/services/escalation_policy.py"]
+  }
+]
