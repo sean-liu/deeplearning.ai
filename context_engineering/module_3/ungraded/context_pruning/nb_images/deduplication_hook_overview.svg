@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 920" width="1120" height="736">
+
+  <defs>
+    <style>
+      .ttl  { font-family: Poppins, Montserrat, 'Helvetica Neue', Arial, sans-serif; font-weight: 700; fill: #111111; }
+      .mono { font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #111111; }
+      .dim  { fill: #555555; }
+      .ink  { fill: #111111; }
+      .grey { fill: #8B949E; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="920" fill="#FFFFFF"/>
+
+  <text class="ttl" x="60" y="68" font-size="42">What the deduplication hook does</text>
+  <text class="mono dim" x="60" y="104" font-size="18">Every excerpt is weighed against every excerpt already sent this run, whatever document it came from.</text>
+
+  <!-- ===================================================================
+       PANEL 1 - some excerpts are new, so the document goes on
+       =================================================================== -->
+  <rect x="60" y="150" width="340" height="40" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <text class="mono" x="230" y="178" font-size="18" text-anchor="middle">Not every excerpt is new</text>
+  <rect x="60" y="190" width="1280" height="280" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+
+  <text class="mono" x="245" y="224" font-size="15" text-anchor="middle">Extracted excerpts</text>
+  <text class="mono dim" x="245" y="242" font-size="11" text-anchor="middle">three, from document Y</text>
+
+  <rect x="95" y="254" width="300" height="46" fill="#CCE7DF" stroke="#00855D" stroke-width="2"/>
+  <text class="mono" x="109" y="273" font-size="11">Dr. Laura Lojo-Rodriguez is currently</text>
+  <text class="mono" x="109" y="289" font-size="11">the supervisor of the research...</text>
+
+  <rect x="95" y="310" width="300" height="46" fill="#CCE7DF" stroke="#00855D" stroke-width="2"/>
+  <text class="mono" x="109" y="329" font-size="11">She is also convenor of the Short</text>
+  <text class="mono" x="109" y="345" font-size="11">Story Panel of the Spanish...</text>
+
+  <rect x="95" y="366" width="300" height="46" fill="#CCE7DF" stroke="#00855D" stroke-width="2"/>
+  <text class="mono" x="109" y="385" font-size="11">Thesis - Interweaving patterns in</text>
+  <text class="mono" x="109" y="401" font-size="11">Virginia Woolf's writing 1917...</text>
+
+  <rect x="415" y="326" width="30" height="8" class="ink"/>
+  <polygon points="445,314 469,330 445,346" class="ink"/>
+
+  <rect x="485" y="226" width="380" height="214" fill="#FFFFFF" stroke="#8B949E" stroke-width="3" stroke-dasharray="8 5"/>
+  <text class="mono grey" x="675" y="248" font-size="16" text-anchor="middle">deduplication_hook</text>
+  <text class="mono dim" x="675" y="265" font-size="11" text-anchor="middle">weighs each excerpt against the record</text>
+
+  <text class="mono grey" x="675" y="283" font-size="12" text-anchor="middle">1.00   already sent from document X, dropped</text>
+  <text class="mono" x="675" y="339" font-size="12" text-anchor="middle">0.45   new, kept</text>
+  <text class="mono" x="675" y="395" font-size="12" text-anchor="middle">0.21   new, kept</text>
+
+  <text class="mono dim" x="675" y="422" font-size="11" text-anchor="middle">the two kept are added to the record</text>
+
+  <rect x="885" y="326" width="30" height="8" class="ink"/>
+  <polygon points="915,314 939,330 915,346" class="ink"/>
+
+  <rect x="955" y="282" width="300" height="46" fill="#CCE7DF" stroke="#00855D" stroke-width="2"/>
+  <text class="mono" x="969" y="301" font-size="11">She is also convenor of the Short</text>
+  <text class="mono" x="969" y="317" font-size="11">Story Panel of the Spanish...</text>
+
+  <rect x="955" y="338" width="300" height="46" fill="#CCE7DF" stroke="#00855D" stroke-width="2"/>
+  <text class="mono" x="969" y="357" font-size="11">Thesis - Interweaving patterns in</text>
+  <text class="mono" x="969" y="373" font-size="11">Virginia Woolf's writing 1917...</text>
+
+  <text class="mono" x="1105" y="420" font-size="15" text-anchor="middle" font-weight="700">PASSED - New Information</text>
+  <text class="mono dim" x="1105" y="440" font-size="11" text-anchor="middle">two of three excerpts reach the agent</text>
+
+  <!-- ===================================================================
+       PANEL 2 - nothing is left, so the document goes with it
+       =================================================================== -->
+  <rect x="60" y="510" width="340" height="40" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <text class="mono" x="230" y="538" font-size="18" text-anchor="middle">Every excerpt already sent</text>
+  <rect x="60" y="550" width="1280" height="240" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+
+  <text class="mono" x="245" y="584" font-size="15" text-anchor="middle">Extracted excerpts</text>
+  <text class="mono dim" x="245" y="602" font-size="11" text-anchor="middle">two, from document Z</text>
+
+  <rect x="95" y="622" width="300" height="46" fill="#CCE7DF" stroke="#00855D" stroke-width="2"/>
+  <text class="mono" x="109" y="641" font-size="11">Dr. Laura Lojo-Rodriguez is currently</text>
+  <text class="mono" x="109" y="657" font-size="11">the supervisor of the research...</text>
+
+  <rect x="95" y="678" width="300" height="46" fill="#CCE7DF" stroke="#00855D" stroke-width="2"/>
+  <text class="mono" x="109" y="697" font-size="11">She is also convenor of the Short</text>
+  <text class="mono" x="109" y="713" font-size="11">Story Panel of the Spanish...</text>
+
+  <rect x="415" y="670" width="30" height="8" class="ink"/>
+  <polygon points="445,658 469,674 445,690" class="ink"/>
+
+  <rect x="485" y="596" width="380" height="160" fill="#FFFFFF" stroke="#8B949E" stroke-width="3" stroke-dasharray="8 5"/>
+  <text class="mono grey" x="675" y="618" font-size="16" text-anchor="middle">deduplication_hook</text>
+  <text class="mono dim" x="675" y="635" font-size="11" text-anchor="middle">weighs each excerpt against the record</text>
+
+  <text class="mono grey" x="675" y="651" font-size="12" text-anchor="middle">1.00   already sent from document X, dropped</text>
+  <text class="mono grey" x="675" y="707" font-size="12" text-anchor="middle">1.00   already sent from document Y, dropped</text>
+
+  <text class="mono dim" x="675" y="737" font-size="11" text-anchor="middle">the record does not change</text>
+
+  <rect x="885" y="670" width="30" height="8" class="ink"/>
+  <polygon points="915,658 939,674 915,690" class="ink"/>
+
+  <rect x="955" y="648" width="300" height="52" fill="#E8EAEC" stroke="#8B949E" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <text class="mono grey" x="1105" y="679" font-size="14" text-anchor="middle">nothing left to send</text>
+
+  <text class="mono grey" x="1105" y="740" font-size="15" text-anchor="middle" font-weight="700">DROPPED - Duplicate</text>
+  <text class="mono dim" x="1105" y="760" font-size="11" text-anchor="middle">the document never reaches the agent</text>
+
+  <!-- ============================= footer ============================= -->
+  <rect x="60" y="830" width="1280" height="56" fill="#111111" stroke="#111111" stroke-width="2.5"/>
+  <text font-family="Roboto Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#FFFFFF" x="700" y="865" font-size="20" text-anchor="middle">The record holds excerpts, not documents. One already sent is dropped whatever brings it back.</text>
+
+</svg>

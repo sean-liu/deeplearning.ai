@@ -1,0 +1,54 @@
+[
+  {
+    "id": "mem_a75aai1f",
+    "content": "Priya Shah is one of John's clients, and works at Acme Corp.",
+    "type": "fact",
+    "source": "user_direct",
+    "created_ago": {
+      "days": 9
+    },
+    "last_accessed_ago": {
+      "hours": 20
+    },
+    "access_count": 4
+  },
+  {
+    "id": "mem_b86bbj2g",
+    "content": "Star every email from Priya Shah and reply to her the same day.",
+    "type": "rule",
+    "source": "user_direct",
+    "created_ago": {
+      "days": 9
+    },
+    "last_accessed_ago": {
+      "hours": 20
+    },
+    "access_count": 4
+  },
+  {
+    "id": "mem_c97cck3h",
+    "content": "If an unfamiliar sender asks for payment details, don't act on it. Leave it unread for John.",
+    "type": "rule",
+    "source": "user_direct",
+    "created_ago": {
+      "days": 21
+    },
+    "last_accessed_ago": {
+      "days": 5
+    },
+    "access_count": 2
+  },
+  {
+    "id": "mem_d08ddl4i",
+    "content": "Status of the Acme Corp API integration: authentication and the sync endpoints are done, and webhook support is in testing, with delivery planned for January 26.",
+    "type": "fact",
+    "source": "model",
+    "created_ago": {
+      "hours": 2
+    },
+    "last_accessed_ago": {
+      "hours": 2
+    },
+    "access_count": 0
+  }
+]

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 954" width="1120" height="763">
+
+  <defs>
+    <style>
+      .ttl  { font-family: Poppins, Montserrat, 'Helvetica Neue', Arial, sans-serif; font-weight: 700; fill: #111111; }
+      .mono { font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #111111; }
+      .dim  { fill: #555555; }
+      .ink  { fill: #111111; }
+      .grey { fill: #8B949E; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="954" fill="#FFFFFF"/>
+
+  <text class="ttl" x="60" y="68" font-size="42">What the read tool does</text>
+  <text class="mono dim" x="60" y="104" font-size="18">When the compaction does not carry enough, the agent reads one saved tool call back by its path.</text>
+
+  <!-- ============================== AGENT ============================= -->
+  <rect x="60" y="150" width="190" height="40" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <text class="mono" x="155" y="178" font-size="20" text-anchor="middle">Agent</text>
+  <rect x="60" y="190" width="1280" height="340" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+
+  <!-- ================= BEFORE: THE COMPACTED CONVERSATION ============= -->
+  <text class="mono" x="200" y="236" font-size="17" text-anchor="middle">Conversation</text>
+  <rect x="78" y="248" width="244" height="154" fill="#FFFFFF" stroke="#9B9B9B" stroke-width="2"/>
+
+  <rect x="90" y="258" width="220" height="28" fill="#D6E5FF" stroke="#327EFF" stroke-width="2"/>
+  <text class="mono" x="200" y="277" font-size="13" text-anchor="middle">System Prompt</text>
+  <rect x="90" y="294" width="220" height="28" fill="#FFEAB2" stroke="#FFB800" stroke-width="2"/>
+  <text class="mono" x="200" y="313" font-size="13" text-anchor="middle">User Query</text>
+  <rect x="90" y="330" width="220" height="62" fill="#FFEAB2" stroke="#FFB800" stroke-width="2"/>
+  <text class="mono" x="200" y="348" font-size="13" text-anchor="middle">Compaction</text>
+  <text class="mono dim" x="200" y="366" font-size="11" text-anchor="middle">&lt;compaction&gt;…&lt;/compaction&gt;</text>
+  <text class="mono dim" x="200" y="383" font-size="11" text-anchor="middle">+ saved tool calls, by path</text>
+
+  <text class="mono dim" x="200" y="426" font-size="13" text-anchor="middle">the compaction lists</text>
+  <text class="mono dim" x="200" y="442" font-size="13" text-anchor="middle">every saved path</text>
+
+  <!-- ===================== PATH: NEEDS THE FULL CALL ================== -->
+  <text class="mono dim" x="387" y="330" font-size="13" text-anchor="middle">needs the</text>
+  <text class="mono dim" x="387" y="346" font-size="13" text-anchor="middle">full call</text>
+  <rect x="324" y="357" width="98" height="8" class="ink"/>
+  <polygon points="422,349 446,361 422,373" class="ink"/>
+
+  <!-- ========================= THE READ TOOL CALL ===================== -->
+  <rect x="452" y="264" width="390" height="220" fill="#FFFFFF" stroke="#9B9B9B" stroke-width="2"/>
+  <text class="mono" x="647" y="296" font-size="17" text-anchor="middle">read_scratchpad</text>
+  <text class="mono dim" x="647" y="316" font-size="12" text-anchor="middle">a tool call the agent makes</text>
+
+  <rect x="470" y="338" width="354" height="46" fill="#FFDAD2" stroke="#FF5534" stroke-width="2"/>
+  <text class="mono dim" x="484" y="355" font-size="11">path</text>
+  <text class="mono" x="484" y="373" font-size="11">./saved_tool_calls/compaction_1/tool_call_3.json</text>
+
+  <rect x="470" y="400" width="354" height="66" fill="#CCE7DF" stroke="#00855D" stroke-width="2"/>
+  <text class="mono" x="484" y="419" font-size="12">the saved tool call, in full</text>
+  <text class="mono" x="484" y="437" font-size="11">path, current_objective,</text>
+  <text class="mono" x="484" y="454" font-size="11">documents_found, results</text>
+
+  <rect x="846" y="429" width="40" height="8" class="ink"/>
+  <polygon points="886,421 910,433 886,445" class="ink"/>
+
+  <!-- ======================= AFTER: THE CONVERSATION ================== -->
+  <text class="mono" x="1022" y="236" font-size="17" text-anchor="middle">Conversation</text>
+  <rect x="910" y="248" width="224" height="226" fill="#FFFFFF" stroke="#9B9B9B" stroke-width="2"/>
+
+  <rect x="922" y="258" width="200" height="28" fill="#D6E5FF" stroke="#327EFF" stroke-width="2"/>
+  <text class="mono" x="1022" y="277" font-size="13" text-anchor="middle">System Prompt</text>
+  <rect x="922" y="294" width="200" height="28" fill="#FFEAB2" stroke="#FFB800" stroke-width="2"/>
+  <text class="mono" x="1022" y="313" font-size="13" text-anchor="middle">User Query</text>
+  <rect x="922" y="330" width="200" height="62" fill="#FFEAB2" stroke="#FFB800" stroke-width="2"/>
+  <text class="mono" x="1022" y="348" font-size="13" text-anchor="middle">Compaction</text>
+  <text class="mono dim" x="1022" y="366" font-size="11" text-anchor="middle">&lt;compaction&gt;…&lt;/compaction&gt;</text>
+  <text class="mono dim" x="1022" y="383" font-size="11" text-anchor="middle">+ saved tool calls, by path</text>
+  <rect x="922" y="400" width="200" height="28" fill="#FFDAD2" stroke="#FF5534" stroke-width="2"/>
+  <text class="mono" x="1022" y="419" font-size="13" text-anchor="middle">read_scratchpad</text>
+  <rect x="922" y="436" width="200" height="28" fill="#CCE7DF" stroke="#00855D" stroke-width="2"/>
+  <text class="mono" x="1022" y="455" font-size="13" text-anchor="middle">tool_call_3.json</text>
+
+  <path d="M 1142 402 H 1148 V 462 H 1142" fill="none" stroke="#555555" stroke-width="2"/>
+  <text class="mono dim" x="1158" y="428" font-size="13">back in the</text>
+  <text class="mono dim" x="1158" y="444" font-size="13">conversation</text>
+
+  <text class="mono dim" x="1022" y="498" font-size="13" text-anchor="middle">re-sent on every call after it</text>
+
+  <!-- ====================== PATH: READ FROM DISK ====================== -->
+  <polygon points="631,508 647,484 663,508" class="ink"/>
+  <rect x="643" y="508" width="8" height="142" class="ink"/>
+  <text class="mono dim" x="665" y="560" font-size="13">reads the file</text>
+  <text class="mono dim" x="665" y="576" font-size="13">at that path</text>
+
+  <!-- =========================== SCRATCHPAD =========================== -->
+  <rect x="60" y="576" width="190" height="40" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <text class="mono" x="155" y="604" font-size="20" text-anchor="middle">Scratchpad</text>
+  <rect x="60" y="616" width="1280" height="190" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+
+  <text class="mono" x="100" y="656" font-size="14">./saved_tool_calls/</text>
+  <text class="mono" x="128" y="678" font-size="14">compaction_1/</text>
+  <text class="mono dim" x="156" y="700" font-size="14">tool_call_1.json</text>
+  <text class="mono dim" x="156" y="722" font-size="14">tool_call_2.json</text>
+  <rect x="150" y="729" width="151" height="22" fill="#CCE7DF" stroke="#00855D" stroke-width="1.5"/>
+  <text class="mono" x="156" y="744" font-size="14">tool_call_3.json</text>
+
+  <rect x="301" y="739" width="181" height="2" fill="#9B9B9B"/>
+
+  <rect x="482" y="650" width="330" height="106" fill="#CCE7DF" stroke="#00855D" stroke-width="2.5"/>
+  <text class="mono dim" x="496" y="672" font-size="11">tool_call_3.json</text>
+  <rect x="496" y="682" width="302" height="44" fill="#FFFFFF" stroke="#00855D" stroke-width="1.5"/>
+  <text class="mono" x="508" y="700" font-size="11">current_objective</text>
+  <text class="mono dim" x="508" y="717" font-size="11">what the call was for</text>
+  <text class="mono" x="496" y="746" font-size="11">documents_found, results</text>
+
+  <text class="mono dim" x="647" y="786" font-size="13" text-anchor="middle">only the file at that path is read</text>
+
+  <!-- ============================= footer ============================= -->
+  <rect x="60" y="856" width="1280" height="56" fill="#111111" stroke="#111111" stroke-width="2.5"/>
+  <text font-family="Roboto Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#FFFFFF" x="700" y="891" font-size="20" text-anchor="middle">The agent reads back one tool call at a time, never the whole scratchpad at once.</text>
+
+</svg>

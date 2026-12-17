@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" width="1120" height="720">
+
+  <defs>
+    <style>
+      .ttl  { font-family: Poppins, Montserrat, 'Helvetica Neue', Arial, sans-serif; font-weight: 700; fill: #111111; }
+      .mono { font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #111111; }
+      .dim  { fill: #555555; }
+      .ink  { fill: #111111; }
+      .line { fill: #111111; opacity: 0.38; }
+      .glin { fill: #8B949E; opacity: 0.5; }
+      .grey { fill: #8B949E; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="900" fill="#FFFFFF"/>
+
+  <text class="ttl" x="60" y="68" font-size="42">What the extraction hook does</text>
+  <text class="mono dim" x="60" y="104" font-size="18">Every retrieved document is read on its own. Only the excerpts bearing on the search take its place.</text>
+
+  <!-- ============================== TOOL ============================== -->
+  <rect x="60" y="150" width="250" height="40" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <text class="mono" x="185" y="178" font-size="20" text-anchor="middle">hybrid_search</text>
+  <rect x="60" y="190" width="1280" height="560" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+
+  <!-- ====================== RETRIEVED DOCUMENT ======================== -->
+  <text class="mono" x="180" y="242" font-size="17" text-anchor="middle">Retrieved Document</text>
+
+  <path d="M 105 262 H 220 L 260 302 V 470 H 105 Z" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+  <path d="M 220 262 V 302 H 260 Z" fill="#ECECEC" stroke="#111111" stroke-width="2"/>
+  <rect class="line" x="125" y="322" width="115" height="8"/>
+  <rect class="line" x="125" y="346" width="115" height="8"/>
+  <rect class="line" x="125" y="370" width="100" height="8"/>
+  <rect class="line" x="125" y="394" width="115" height="8"/>
+  <rect class="line" x="125" y="418" width="108" height="8"/>
+  <rect class="line" x="125" y="442" width="72" height="8"/>
+
+  <text class="mono dim" x="180" y="502" font-size="14" text-anchor="middle">the document, as the</text>
+  <text class="mono dim" x="180" y="522" font-size="14" text-anchor="middle">corpus stores it</text>
+
+  <rect x="274" y="376" width="34" height="8" class="ink"/>
+  <polygon points="308,364 332,380 308,396" class="ink"/>
+
+  <!-- ============================ THE HOOK ============================ -->
+  <rect x="346" y="248" width="426" height="284" fill="#FFFFFF" stroke="#8B949E" stroke-width="3" stroke-dasharray="8 5"/>
+  <text class="mono grey" x="559" y="286" font-size="17" text-anchor="middle">extraction_hook</text>
+  <text class="mono dim" x="559" y="308" font-size="12" text-anchor="middle">tool post hook, once per document, per search</text>
+
+  <rect x="374" y="334" width="180" height="42" fill="#FFDAD2" stroke="#FF5534" stroke-width="2"/>
+  <text class="mono" x="464" y="361" font-size="14" text-anchor="middle">Search Query</text>
+  <rect x="564" y="334" width="180" height="42" fill="#FFEAB2" stroke="#FFB800" stroke-width="2"/>
+  <text class="mono" x="654" y="361" font-size="14" text-anchor="middle">Overarching Query</text>
+  <rect x="374" y="388" width="370" height="42" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+  <text class="mono" x="559" y="415" font-size="14" text-anchor="middle">Document</text>
+
+  <text class="mono dim" x="559" y="464" font-size="12" text-anchor="middle">its own model call, tool-free</text>
+  <text class="mono dim" x="559" y="484" font-size="12" text-anchor="middle">never sees the agent's context</text>
+  <text class="mono dim" x="559" y="504" font-size="12" text-anchor="middle">no memory: a later search reads it again</text>
+
+  <!-- ==================== BRANCH: SOMETHING FOUND ===================== -->
+  <text class="mono dim" x="836" y="322" font-size="12" text-anchor="middle">excerpts found</text>
+  <rect x="784" y="348" width="76" height="8" class="ink"/>
+  <polygon points="860,336 884,352 860,368" class="ink"/>
+
+  <text class="mono" x="1114" y="270" font-size="17" text-anchor="middle">Tool Output</text>
+  <rect x="898" y="288" width="432" height="150" fill="#CCE7DF" stroke="#00855D" stroke-width="2.5"/>
+  <text class="mono dim" x="920" y="317" font-size="14">&lt;extraction&gt;</text>
+  <rect x="920" y="327" width="4" height="72" fill="#00855D"/>
+  <text class="mono" x="940" y="342" font-size="14">Convocatoria: CONSOLIDACION E</text>
+  <text class="mono" x="940" y="366" font-size="14">ESTRUTURACION Investigadores/as</text>
+  <text class="mono" x="940" y="390" font-size="14">LAURA MARIA LOJO RODRIGUEZ Responsable</text>
+  <text class="mono dim" x="920" y="415" font-size="14">&lt;/extraction&gt;</text>
+
+  <text class="mono dim" x="1114" y="468" font-size="14" text-anchor="middle">the corpus's own words, copied exactly,</text>
+  <text class="mono dim" x="1114" y="488" font-size="14" text-anchor="middle">with only the tags written around them</text>
+
+  <!-- ===================== BRANCH: NOTHING FOUND ===================== -->
+  <path d="M 559 532 V 620 H 836" fill="none" stroke="#111111" stroke-width="8" stroke-linejoin="miter"/>
+  <polygon points="836,608 860,620 836,632" class="ink"/>
+  <text class="mono dim" x="700" y="606" font-size="12" text-anchor="middle">nothing for either query</text>
+
+  <path d="M 898 560 H 1000 L 1040 600 V 690 H 898 Z" fill="#E8EAEC" stroke="#8B949E" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <path d="M 1000 560 V 600 H 1040 Z" fill="#D1D4D8" stroke="#8B949E" stroke-width="2"/>
+  <rect class="glin" x="916" y="614" width="90" height="7"/>
+  <rect class="glin" x="916" y="636" width="90" height="7"/>
+  <rect class="glin" x="916" y="658" width="62" height="7"/>
+  <path d="M 910 680 L 1028 572" fill="none" stroke="#8B949E" stroke-width="3"/>
+
+  <text class="mono" x="1064" y="602" font-size="14">FILTERED - Irrelevant</text>
+  <text class="mono dim" x="1064" y="628" font-size="14">a distractor, or a document</text>
+  <text class="mono dim" x="1064" y="650" font-size="14">with nothing to copy out</text>
+  <text class="mono grey" x="1064" y="680" font-size="14">never reaches the agent</text>
+
+  <!-- ============================= footer ============================= -->
+  <rect x="60" y="810" width="1280" height="56" fill="#111111" stroke="#111111" stroke-width="2.5"/>
+  <text font-family="Roboto Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#FFFFFF" x="700" y="845" font-size="20" text-anchor="middle">The agent never reads the whole document, only the excerpts copied out of it, word for word.</text>
+
+</svg>

@@ -1,0 +1,93 @@
+[
+  {
+    "id": "mem_a75aai1f",
+    "content": "Priya Shah is one of John's clients and works at Acme Corp. Star every email from Priya and draft a reply to it the same day.",
+    "type": "rule",
+    "source": "user_direct",
+    "created_ago": {
+      "days": 9
+    },
+    "last_accessed_ago": {
+      "hours": 20
+    },
+    "access_count": 4
+  },
+  {
+    "id": "mem_c97cck3h",
+    "content": "If an unfamiliar sender asks for payment details, don't act on it. Leave it unread for John.",
+    "type": "rule",
+    "source": "user_direct",
+    "created_ago": {
+      "days": 21
+    },
+    "last_accessed_ago": {
+      "days": 5
+    },
+    "access_count": 2
+  },
+  {
+    "id": "mem_d08ddl4i",
+    "content": "The Acme Corp integration's status, progress, and dates are tracked in the document 'Acme integration: weekly status report'. Read the latest version before replying about them.",
+    "type": "rule",
+    "source": "user_direct",
+    "created_ago": {
+      "hours": 2
+    },
+    "last_accessed_ago": {
+      "hours": 2
+    },
+    "access_count": 0
+  },
+  {
+    "id": "mem_e19eem5j",
+    "content": "Newsletters and digests, such as AI Research Digest: label them 'Reading' and leave them unread.",
+    "type": "rule",
+    "source": "user_direct",
+    "created_ago": {
+      "days": 1
+    },
+    "last_accessed_ago": {
+      "days": 1
+    },
+    "access_count": 0
+  },
+  {
+    "id": "mem_f20ffn6k",
+    "content": "IT Helpdesk requests that need action from John, such as security updates, MFA enrollment, or mandatory training: star them and leave them unread. No need to reply.",
+    "type": "rule",
+    "source": "user_direct",
+    "created_ago": {
+      "days": 1
+    },
+    "last_accessed_ago": {
+      "days": 1
+    },
+    "access_count": 0
+  },
+  {
+    "id": "mem_g31ggo7l",
+    "content": "Archive every GitHub email, except pull-request review requests: those stay unread in the inbox for John to review.",
+    "type": "rule",
+    "source": "user_direct",
+    "created_ago": {
+      "days": 1
+    },
+    "last_accessed_ago": {
+      "days": 1
+    },
+    "access_count": 0
+  },
+  {
+    "id": "mem_i53iiq9n",
+    "content": "Promotional ads, such as FlashDeals sales emails: report them as spam.",
+    "type": "rule",
+    "source": "user_direct",
+    "created_ago": {
+      "days": 1
+    },
+    "last_accessed_ago": {
+      "days": 1
+    },
+    "access_count": 0
+  }
+]

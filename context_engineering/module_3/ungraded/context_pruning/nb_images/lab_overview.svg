@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1050" width="1120" height="840">
+
+  <defs>
+    <style>
+      .ttl  { font-family: Poppins, Montserrat, 'Helvetica Neue', Arial, sans-serif; font-weight: 700; fill: #111111; }
+      .mono { font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #111111; }
+      .dim  { fill: #555555; }
+      .ink  { fill: #111111; }
+      .grey { fill: #8B949E; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="1050" fill="#FFFFFF"/>
+
+  <text class="ttl" x="60" y="68" font-size="42">Context Pruning</text>
+  <text class="mono dim" x="60" y="104" font-size="18">The same agent, the same question. Only what a search leaves behind in the context changes.</text>
+
+  <!-- ====================== 1. KNOWLEDGE BASE ======================= -->
+  <rect x="60" y="150" width="280" height="40" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <text class="mono" x="200" y="178" font-size="18" text-anchor="middle">1  Knowledge Base</text>
+  <rect x="60" y="190" width="380" height="230" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+
+  <rect x="90" y="230" width="320" height="46" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+  <text class="mono" x="250" y="260" font-size="16" text-anchor="middle">BrowseComp Plus</text>
+  <text class="mono dim" x="250" y="300" font-size="13" text-anchor="middle">479 documents</text>
+
+  <rect x="90" y="318" width="155" height="44" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+  <text class="mono" x="167" y="346" font-size="13" text-anchor="middle">dense vectors</text>
+  <rect x="255" y="318" width="155" height="44" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+  <text class="mono" x="332" y="346" font-size="13" text-anchor="middle">sparse vectors</text>
+
+  <text class="mono dim" x="250" y="392" font-size="13" text-anchor="middle">indexed two ways</text>
+
+  <!-- ================= 2. HYBRID SEARCH WITH HOOKS ================= -->
+  <rect x="510" y="150" width="350" height="40" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <text class="mono" x="685" y="178" font-size="18" text-anchor="middle">2  Hybrid Search with Hooks</text>
+  <rect x="510" y="190" width="380" height="230" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+
+  <rect x="550" y="196" width="300" height="34" fill="#FFDAD2" stroke="#FF5534" stroke-width="2.5"/>
+  <text class="mono" x="700" y="219" font-size="16" text-anchor="middle">hybrid_search</text>
+
+  <rect x="696" y="234" width="8" height="8" class="ink"/>
+  <polygon points="688,242 712,242 700,254" class="ink"/>
+
+  <rect x="550" y="258" width="300" height="40" fill="#FFFFFF" stroke="#8B949E" stroke-width="2.5" stroke-dasharray="7 4"/>
+  <text class="mono grey" x="700" y="278" font-size="15" text-anchor="middle">extraction_hook</text>
+  <text class="mono dim" x="700" y="293" font-size="11" text-anchor="middle">documents in, excerpts out</text>
+
+  <rect x="696" y="302" width="8" height="8" class="ink"/>
+  <polygon points="688,310 712,310 700,322" class="ink"/>
+
+  <rect x="550" y="326" width="300" height="40" fill="#FFFFFF" stroke="#8B949E" stroke-width="2.5" stroke-dasharray="7 4"/>
+  <text class="mono grey" x="700" y="346" font-size="15" text-anchor="middle">deduplication_hook</text>
+  <text class="mono dim" x="700" y="361" font-size="11" text-anchor="middle">drops what was already said</text>
+
+  <text class="mono dim" x="700" y="396" font-size="13" text-anchor="middle">between the search and the agent</text>
+
+  <!-- ========================== 3. THE AGENT ======================== -->
+  <rect x="960" y="150" width="230" height="40" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <text class="mono" x="1075" y="178" font-size="18" text-anchor="middle">3  The Agent</text>
+  <rect x="960" y="190" width="380" height="230" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+
+  <rect x="990" y="200" width="320" height="40" fill="#FFEAB2" stroke="#FFB800" stroke-width="2.5"/>
+  <text class="mono" x="1150" y="227" font-size="16" text-anchor="middle">multi-hop query</text>
+
+  <rect x="1000" y="258" width="300" height="40" fill="#FFFFFF" stroke="#8B949E" stroke-width="2.5" stroke-dasharray="7 4"/>
+  <text class="mono grey" x="1150" y="278" font-size="14" text-anchor="middle">on_run_start</text>
+  <text class="mono dim" x="1150" y="293" font-size="11" text-anchor="middle">clears the duplicate record</text>
+
+  <rect x="1000" y="312" width="300" height="40" fill="#FFFFFF" stroke="#8B949E" stroke-width="2.5" stroke-dasharray="7 4"/>
+  <text class="mono grey" x="1150" y="332" font-size="14" text-anchor="middle">on_iteration_start</text>
+  <text class="mono dim" x="1150" y="347" font-size="11" text-anchor="middle">trims the context each turn</text>
+
+  <rect x="1000" y="366" width="300" height="40" fill="#FFFFFF" stroke="#8B949E" stroke-width="2.5" stroke-dasharray="7 4"/>
+  <text class="mono grey" x="1150" y="386" font-size="14" text-anchor="middle">on_run_end</text>
+  <text class="mono dim" x="1150" y="401" font-size="11" text-anchor="middle">shapes the final answer</text>
+
+  <!-- ================= 4. WHAT THE CONTEXT HOLDS =================== -->
+  <rect x="60" y="480" width="390" height="40" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <text class="mono" x="255" y="508" font-size="18" text-anchor="middle">4  What the Context Holds</text>
+  <rect x="60" y="520" width="1280" height="390" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+
+  <!-- the context window, once the hooks have had their say -->
+  <text class="mono" x="345" y="574" font-size="17" text-anchor="middle">Pruning</text>
+
+  <rect x="130" y="590" width="430" height="26" fill="#D6E5FF" stroke="#327EFF" stroke-width="2"/>
+  <text class="mono" x="345" y="608" font-size="13" text-anchor="middle">System Prompt</text>
+  <rect x="130" y="622" width="430" height="26" fill="#D6E5FF" stroke="#327EFF" stroke-width="2"/>
+  <text class="mono" x="345" y="640" font-size="13" text-anchor="middle">Tool Definitions</text>
+  <rect x="130" y="654" width="430" height="26" fill="#FFEAB2" stroke="#FFB800" stroke-width="2"/>
+  <text class="mono" x="345" y="672" font-size="13" text-anchor="middle">User Query</text>
+  <rect x="130" y="686" width="430" height="26" fill="#FFDAD2" stroke="#FF5534" stroke-width="2"/>
+  <text class="mono" x="345" y="704" font-size="13" text-anchor="middle">Tool Input</text>
+  <rect x="130" y="718" width="430" height="40" fill="#CCE7DF" stroke="#00855D" stroke-width="2"/>
+  <text class="mono" x="345" y="737" font-size="13" text-anchor="middle">Tool Output, excerpts</text>
+  <text class="mono dim" x="345" y="752" font-size="11" text-anchor="middle">not whole document</text>
+  <rect x="130" y="764" width="430" height="26" fill="#FFDAD2" stroke="#FF5534" stroke-width="2"/>
+  <text class="mono" x="345" y="782" font-size="13" text-anchor="middle">Tool Input</text>
+  <rect x="130" y="796" width="430" height="40" fill="#CCE7DF" stroke="#00855D" stroke-width="2"/>
+  <text class="mono" x="345" y="815" font-size="13" text-anchor="middle">Tool Output, excerpts</text>
+  <text class="mono dim" x="345" y="830" font-size="11" text-anchor="middle">not whole document</text>
+  <rect x="130" y="842" width="430" height="26" fill="#FFCCFF" stroke="#FF00FF" stroke-width="2"/>
+  <text class="mono" x="345" y="860" font-size="13" text-anchor="middle">Answer</text>
+
+  <text class="mono dim" x="345" y="893" font-size="13" text-anchor="middle">the documents' own words</text>
+
+  <!-- the glass, and what it no longer turns up -->
+  <line x1="820" y1="763" x2="896" y2="839" stroke="#7A4A2A" stroke-width="22" stroke-linecap="round"/>
+  <line x1="813" y1="756" x2="833" y2="776" stroke="#A8A8A8" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="735" cy="678" r="113" fill="#FFFFFF"/>
+  <circle cx="735" cy="678" r="120" fill="none" stroke="#A8A8A8" stroke-width="15"/>
+  <path d="M 626 627 A 120 120 0 0 1 735 558" fill="none" stroke="#C9C9C9" stroke-width="7" stroke-linecap="round"/>
+
+  <text class="mono dim" x="735" y="626" font-size="14" text-anchor="middle">the same excerpt</text>
+  <rect x="650" y="640" width="170" height="40" fill="#CCE7DF" stroke="#00855D" stroke-width="2"/>
+  <text class="mono" x="735" y="665" font-size="13" text-anchor="middle">the GI-1924 line</text>
+  <rect x="650" y="688" width="170" height="40" fill="#E8EAEC" stroke="#8B949E" stroke-width="2" stroke-dasharray="7 5"/>
+  <text class="mono grey" x="735" y="713" font-size="13" text-anchor="middle">the GI-1924 line</text>
+  <text class="mono dim" x="735" y="757" font-size="12" text-anchor="middle">the second is dropped</text>
+
+  <!-- the instruments the lab hands over -->
+  <rect x="930" y="606" width="155" height="140" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+  <rect x="947" y="672" width="13" height="58" fill="#D6E5FF" stroke="#327EFF" stroke-width="1.5"/>
+  <rect x="965" y="654" width="13" height="76" fill="#D6E5FF" stroke="#327EFF" stroke-width="1.5"/>
+  <rect x="983" y="710" width="13" height="20" fill="#FFEAB2" stroke="#FFB800" stroke-width="1.5"/>
+  <rect x="1001" y="698" width="13" height="32" fill="#FFDAD2" stroke="#FF5534" stroke-width="1.5"/>
+  <rect x="1019" y="638" width="13" height="92" fill="#CCE7DF" stroke="#00855D" stroke-width="1.5"/>
+  <rect x="1037" y="704" width="13" height="26" fill="#FFCCFF" stroke="#FF00FF" stroke-width="1.5"/>
+  <rect x="1055" y="682" width="13" height="48" fill="#E8EAEC" stroke="#8B949E" stroke-width="1.5"/>
+  <text class="mono dim" x="1007" y="772" font-size="14" text-anchor="middle">token chart</text>
+
+  <rect x="1115" y="606" width="155" height="140" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+  <rect x="1133" y="622" width="119" height="13" fill="#D6E5FF" stroke="#327EFF" stroke-width="1.5"/>
+  <rect x="1133" y="641" width="119" height="13" fill="#D6E5FF" stroke="#327EFF" stroke-width="1.5"/>
+  <rect x="1133" y="660" width="119" height="13" fill="#FFEAB2" stroke="#FFB800" stroke-width="1.5"/>
+  <rect x="1133" y="679" width="119" height="13" fill="#FFDAD2" stroke="#FF5534" stroke-width="1.5"/>
+  <rect x="1133" y="698" width="119" height="13" fill="#CCE7DF" stroke="#00855D" stroke-width="1.5"/>
+  <rect x="1133" y="717" width="119" height="13" fill="#FFCCFF" stroke="#FF00FF" stroke-width="1.5"/>
+  <text class="mono dim" x="1192" y="772" font-size="14" text-anchor="middle">context viewer</text>
+
+  <text class="mono dim" x="1100" y="818" font-size="14" text-anchor="middle">the same two instruments as Lab 1</text>
+  <text class="mono dim" x="1100" y="846" font-size="14" text-anchor="middle">what they read no longer holds</text>
+  <text class="mono dim" x="1100" y="868" font-size="14" text-anchor="middle">the same text more than once</text>
+
+  <!-- ============================= footer =========================== -->
+  <rect x="60" y="950" width="1280" height="56" fill="#111111" stroke="#111111" stroke-width="2.5"/>
+  <text font-family="Roboto Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#FFFFFF" x="700" y="985" font-size="20" text-anchor="middle">The searches never change. What they leave behind in the context does.</text>
+
+</svg>

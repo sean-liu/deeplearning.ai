@@ -6,5 +6,5 @@ __pycache__/
 
 /test.ipynb
 **/llm_model/Qwen2.5-Coder-1.5B-Instruct/model.safetensors
-/context_engineering/module_2/*/*/embedding_model/all-MiniLM-L6-v2/model.safetensors
+/context_engineering/module_*/*/*/embedding_model/all-MiniLM-L6-v2/model.safetensors
 /context_engineering/module_2/graded/assembling_the_coding_agent/assignment_chroma/

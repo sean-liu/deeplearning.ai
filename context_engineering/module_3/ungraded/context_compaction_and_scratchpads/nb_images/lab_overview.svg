@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1050" width="1120" height="840">
+
+  <defs>
+    <style>
+      .ttl  { font-family: Poppins, Montserrat, 'Helvetica Neue', Arial, sans-serif; font-weight: 700; fill: #111111; }
+      .mono { font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #111111; }
+      .dim  { fill: #555555; }
+      .ink  { fill: #111111; }
+      .grey { fill: #8B949E; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="1050" fill="#FFFFFF"/>
+
+  <text class="ttl" x="60" y="68" font-size="42">Context Compaction and Scratchpads</text>
+  <text class="mono dim" x="60" y="104" font-size="18">The pile is replaced by a short record of the work so far, and the originals go in a drawer.</text>
+
+  <!-- ======================= 1. THE SAVED WINDOW ===================== -->
+  <rect x="60" y="150" width="280" height="40" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <text class="mono" x="200" y="178" font-size="18" text-anchor="middle">1  The Saved Window</text>
+  <rect x="60" y="190" width="380" height="230" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+
+  <rect x="100" y="204" width="300" height="22" fill="#D6E5FF" stroke="#327EFF" stroke-width="2"/>
+  <text class="mono" x="250" y="219" font-size="13" text-anchor="middle">System Prompt</text>
+  <rect x="100" y="231" width="300" height="22" fill="#FFEAB2" stroke="#FFB800" stroke-width="2"/>
+  <text class="mono" x="250" y="246" font-size="13" text-anchor="middle">User Query</text>
+  <rect x="100" y="258" width="300" height="22" fill="#FFDAD2" stroke="#FF5534" stroke-width="2"/>
+  <text class="mono" x="250" y="273" font-size="13" text-anchor="middle">Tool Input</text>
+  <rect x="100" y="285" width="300" height="22" fill="#CCE7DF" stroke="#00855D" stroke-width="2"/>
+  <text class="mono" x="250" y="300" font-size="13" text-anchor="middle">Tool Output</text>
+  <rect x="100" y="312" width="300" height="22" fill="#FFDAD2" stroke="#FF5534" stroke-width="2"/>
+  <text class="mono" x="250" y="327" font-size="13" text-anchor="middle">Tool Input</text>
+  <rect x="100" y="339" width="300" height="22" fill="#CCE7DF" stroke="#00855D" stroke-width="2"/>
+  <text class="mono" x="250" y="354" font-size="13" text-anchor="middle">Tool Output</text>
+  <text class="mono" x="250" y="378" font-size="20" text-anchor="middle">...</text>
+
+  <text class="mono dim" x="250" y="404" font-size="13" text-anchor="middle">four searches, saved part-way through a run</text>
+
+  <!-- ========================= 2. COMPACTION ========================= -->
+  <rect x="510" y="150" width="230" height="40" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <text class="mono" x="625" y="178" font-size="18" text-anchor="middle">2  Compaction</text>
+  <rect x="510" y="190" width="380" height="230" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+
+  <rect x="550" y="200" width="300" height="40" fill="#FFFFFF" stroke="#8B949E" stroke-width="2.5" stroke-dasharray="7 4"/>
+  <text class="mono grey" x="700" y="220" font-size="15" text-anchor="middle">compact</text>
+  <text class="mono dim" x="700" y="235" font-size="11" text-anchor="middle">one call of its own</text>
+
+  <rect x="696" y="244" width="8" height="8" class="ink"/>
+  <polygon points="688,252 712,252 700,264" class="ink"/>
+
+  <rect x="550" y="268" width="300" height="24" fill="#FFEAB2" stroke="#FFB800" stroke-width="2"/>
+  <text class="mono" x="700" y="285" font-size="13" text-anchor="middle">a plain request</text>
+  <rect x="550" y="298" width="300" height="24" fill="#FFEAB2" stroke="#FFB800" stroke-width="2"/>
+  <text class="mono" x="700" y="315" font-size="13" text-anchor="middle">adding a shape</text>
+  <rect x="550" y="328" width="300" height="24" fill="#FFEAB2" stroke="#FFB800" stroke-width="2"/>
+  <text class="mono" x="700" y="345" font-size="13" text-anchor="middle">saying what to keep</text>
+
+  <text class="mono dim" x="700" y="392" font-size="13" text-anchor="middle">the same window, compacted three ways</text>
+
+  <!-- ======================== 3. THE SCRATCHPAD ====================== -->
+  <rect x="960" y="150" width="280" height="40" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <text class="mono" x="1100" y="178" font-size="18" text-anchor="middle">3  The Scratchpad</text>
+  <rect x="960" y="190" width="380" height="230" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+
+  <text class="mono" x="1150" y="222" font-size="13" text-anchor="middle">./saved_tool_calls/compaction_1/</text>
+
+  <rect x="1000" y="234" width="300" height="22" fill="#CCE7DF" stroke="#00855D" stroke-width="2"/>
+  <text class="mono" x="1150" y="249" font-size="13" text-anchor="middle">tool_call_1.json</text>
+  <rect x="1000" y="260" width="300" height="22" fill="#CCE7DF" stroke="#00855D" stroke-width="2"/>
+  <text class="mono" x="1150" y="275" font-size="13" text-anchor="middle">tool_call_2.json</text>
+  <rect x="1000" y="286" width="300" height="22" fill="#CCE7DF" stroke="#00855D" stroke-width="2"/>
+  <text class="mono" x="1150" y="301" font-size="13" text-anchor="middle">tool_call_3.json</text>
+
+  <rect x="1146" y="312" width="8" height="8" class="ink"/>
+  <polygon points="1138,320 1162,320 1150,332" class="ink"/>
+
+  <rect x="1000" y="336" width="300" height="36" fill="#FFDAD2" stroke="#FF5534" stroke-width="2.5"/>
+  <text class="mono" x="1150" y="360" font-size="16" text-anchor="middle">read_scratchpad</text>
+
+  <text class="mono dim" x="1150" y="398" font-size="13" text-anchor="middle">the agent reads one back by its path</text>
+
+  <!-- ================= 4. WHAT THE CONTEXT HOLDS =================== -->
+  <rect x="60" y="480" width="390" height="40" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <text class="mono" x="255" y="508" font-size="18" text-anchor="middle">4  What the Context Holds</text>
+  <rect x="60" y="520" width="1280" height="390" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+
+  <!-- the context window, once a compaction has replaced the pile -->
+  <text class="mono" x="345" y="574" font-size="17" text-anchor="middle">Compacted</text>
+
+  <rect x="130" y="590" width="430" height="26" fill="#D6E5FF" stroke="#327EFF" stroke-width="2"/>
+  <text class="mono" x="345" y="608" font-size="13" text-anchor="middle">System Prompt</text>
+  <rect x="130" y="622" width="430" height="26" fill="#D6E5FF" stroke="#327EFF" stroke-width="2"/>
+  <text class="mono" x="345" y="640" font-size="13" text-anchor="middle">Tool Definitions</text>
+  <rect x="130" y="654" width="430" height="26" fill="#FFEAB2" stroke="#FFB800" stroke-width="2"/>
+  <text class="mono" x="345" y="672" font-size="13" text-anchor="middle">User Query</text>
+  <rect x="130" y="686" width="430" height="44" fill="#FFEAB2" stroke="#FFB800" stroke-width="2"/>
+  <text class="mono" x="345" y="704" font-size="13" text-anchor="middle">Compaction</text>
+  <text class="mono dim" x="345" y="721" font-size="11" text-anchor="middle">a short record of the work so far</text>
+  <rect x="130" y="736" width="430" height="26" fill="#FFDAD2" stroke="#FF5534" stroke-width="2"/>
+  <text class="mono" x="345" y="754" font-size="13" text-anchor="middle">Tool Input</text>
+  <rect x="130" y="768" width="430" height="26" fill="#CCE7DF" stroke="#00855D" stroke-width="2"/>
+  <text class="mono" x="345" y="786" font-size="13" text-anchor="middle">Tool Output</text>
+  <rect x="130" y="800" width="430" height="26" fill="#FFDAD2" stroke="#FF5534" stroke-width="2"/>
+  <text class="mono" x="345" y="818" font-size="13" text-anchor="middle">Tool Input</text>
+  <rect x="130" y="832" width="430" height="26" fill="#CCE7DF" stroke="#00855D" stroke-width="2"/>
+  <text class="mono" x="345" y="850" font-size="13" text-anchor="middle">Tool Output</text>
+
+  <text class="mono dim" x="345" y="893" font-size="13" text-anchor="middle">the record, then what came after it</text>
+
+  <!-- the glass, and what the record keeps -->
+  <line x1="820" y1="763" x2="896" y2="839" stroke="#7A4A2A" stroke-width="22" stroke-linecap="round"/>
+  <line x1="813" y1="756" x2="833" y2="776" stroke="#A8A8A8" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="735" cy="678" r="113" fill="#FFFFFF"/>
+  <circle cx="735" cy="678" r="120" fill="none" stroke="#A8A8A8" stroke-width="15"/>
+  <path d="M 626 627 A 120 120 0 0 1 735 558" fill="none" stroke="#C9C9C9" stroke-width="7" stroke-linecap="round"/>
+
+  <text class="mono dim" x="735" y="622" font-size="14" text-anchor="middle">a short record</text>
+  <rect x="650" y="632" width="170" height="22" fill="#FFEAB2" stroke="#FFB800" stroke-width="2"/>
+  <text class="mono" x="735" y="647" font-size="12" text-anchor="middle">established_facts</text>
+  <rect x="650" y="659" width="170" height="22" fill="#FFEAB2" stroke="#FFB800" stroke-width="2"/>
+  <text class="mono" x="735" y="674" font-size="12" text-anchor="middle">candidate_answers</text>
+  <rect x="650" y="686" width="170" height="22" fill="#FFEAB2" stroke="#FFB800" stroke-width="2"/>
+  <text class="mono" x="735" y="701" font-size="12" text-anchor="middle">dead_ends</text>
+  <rect x="650" y="713" width="170" height="22" fill="#FFEAB2" stroke="#FFB800" stroke-width="2"/>
+  <text class="mono" x="735" y="728" font-size="12" text-anchor="middle">remains_to_be_checked</text>
+  <text class="mono dim" x="735" y="753" font-size="12" text-anchor="middle">of the work so far</text>
+
+  <!-- the instruments the lab hands over -->
+  <rect x="930" y="606" width="155" height="140" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+  <rect x="947" y="672" width="13" height="58" fill="#D6E5FF" stroke="#327EFF" stroke-width="1.5"/>
+  <rect x="965" y="654" width="13" height="76" fill="#D6E5FF" stroke="#327EFF" stroke-width="1.5"/>
+  <rect x="983" y="710" width="13" height="20" fill="#FFEAB2" stroke="#FFB800" stroke-width="1.5"/>
+  <rect x="1001" y="698" width="13" height="32" fill="#FFDAD2" stroke="#FF5534" stroke-width="1.5"/>
+  <rect x="1019" y="638" width="13" height="92" fill="#CCE7DF" stroke="#00855D" stroke-width="1.5"/>
+  <rect x="1037" y="704" width="13" height="26" fill="#FFCCFF" stroke="#FF00FF" stroke-width="1.5"/>
+  <rect x="1055" y="682" width="13" height="48" fill="#E8EAEC" stroke="#8B949E" stroke-width="1.5"/>
+  <text class="mono dim" x="1007" y="772" font-size="14" text-anchor="middle">token chart</text>
+
+  <rect x="1115" y="606" width="155" height="140" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+  <rect x="1133" y="622" width="119" height="13" fill="#D6E5FF" stroke="#327EFF" stroke-width="1.5"/>
+  <rect x="1133" y="641" width="119" height="13" fill="#D6E5FF" stroke="#327EFF" stroke-width="1.5"/>
+  <rect x="1133" y="660" width="119" height="13" fill="#FFEAB2" stroke="#FFB800" stroke-width="1.5"/>
+  <rect x="1133" y="679" width="119" height="13" fill="#FFDAD2" stroke="#FF5534" stroke-width="1.5"/>
+  <rect x="1133" y="698" width="119" height="13" fill="#CCE7DF" stroke="#00855D" stroke-width="1.5"/>
+  <rect x="1133" y="717" width="119" height="13" fill="#FFCCFF" stroke="#FF00FF" stroke-width="1.5"/>
+  <text class="mono dim" x="1192" y="772" font-size="14" text-anchor="middle">context viewer</text>
+
+  <!-- ============================= footer =========================== -->
+  <rect x="60" y="950" width="1280" height="56" fill="#111111" stroke="#111111" stroke-width="2.5"/>
+  <text font-family="Roboto Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#FFFFFF" x="700" y="985" font-size="20" text-anchor="middle">The work so far becomes a short record. The originals stay one call away.</text>
+
+</svg>

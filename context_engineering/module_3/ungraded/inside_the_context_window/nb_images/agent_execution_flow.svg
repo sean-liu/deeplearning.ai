@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 868" width="1120" height="694">
+
+  <defs>
+    <style>
+      .ttl  { font-family: Poppins, Montserrat, 'Helvetica Neue', Arial, sans-serif; font-weight: 700; fill: #111111; }
+      .mono { font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #111111; }
+      .dim  { fill: #555555; }
+      .ink  { fill: #111111; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="868" fill="#FFFFFF"/>
+
+  <text class="ttl" x="60" y="68" font-size="42">How the agent runs a query</text>
+  <text class="mono dim" x="60" y="104" font-size="18">The loop repeats until the model answers instead of calling a tool, and an optional hook shapes that answer.</text>
+
+  <!-- ========================== THE INPUTS ========================== -->
+  <rect x="60" y="210" width="240" height="54" fill="#D6E5FF" stroke="#327EFF" stroke-width="2.5"/>
+  <text class="mono" x="180" y="244" font-size="19" text-anchor="middle">System Prompt</text>
+
+  <rect x="60" y="284" width="240" height="54" fill="#FFEAB2" stroke="#FFB800" stroke-width="2.5"/>
+  <text class="mono" x="180" y="318" font-size="19" text-anchor="middle">User Query</text>
+
+  <rect x="306" y="233" width="80" height="8" class="ink"/>
+  <polygon points="386,225 410,237 386,249" class="ink"/>
+  <rect x="306" y="307" width="80" height="8" class="ink"/>
+  <polygon points="386,299 410,311 386,323" class="ink"/>
+
+  <!-- ============================= LOOP ============================= -->
+  <rect x="60" y="440" width="240" height="140" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+  <text class="mono" x="180" y="474" font-size="17" text-anchor="middle" font-weight="700">loop</text>
+  <text class="mono dim" x="180" y="502" font-size="14" text-anchor="middle">repeats until the model</text>
+  <text class="mono dim" x="180" y="524" font-size="14" text-anchor="middle">answers, or until it hits</text>
+  <text class="mono dim" x="180" y="546" font-size="14" text-anchor="middle">max_iterations, where a</text>
+  <text class="mono dim" x="180" y="568" font-size="14" text-anchor="middle">tool-free call forces one</text>
+
+  <!-- ============================ CONTEXT =========================== -->
+  <rect x="420" y="170" width="170" height="40" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <text class="mono" x="505" y="198" font-size="20" text-anchor="middle">Context</text>
+  <rect x="420" y="210" width="280" height="388" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+
+  <rect x="445" y="240" width="230" height="38" fill="#D6E5FF" stroke="#327EFF" stroke-width="2"/>
+  <text class="mono" x="560" y="265" font-size="16" text-anchor="middle">System Prompt</text>
+  <rect x="445" y="288" width="230" height="38" fill="#D6E5FF" stroke="#327EFF" stroke-width="2"/>
+  <text class="mono" x="560" y="313" font-size="16" text-anchor="middle">Tool Definitions</text>
+  <rect x="445" y="336" width="230" height="38" fill="#FFEAB2" stroke="#FFB800" stroke-width="2"/>
+  <text class="mono" x="560" y="361" font-size="16" text-anchor="middle">User Query</text>
+  <rect x="445" y="384" width="230" height="38" fill="#FFDAD2" stroke="#FF5534" stroke-width="2"/>
+  <text class="mono" x="560" y="409" font-size="16" text-anchor="middle">Tool Input</text>
+  <rect x="445" y="432" width="230" height="38" fill="#CCE7DF" stroke="#00855D" stroke-width="2"/>
+  <text class="mono" x="560" y="457" font-size="16" text-anchor="middle">Tool Output</text>
+
+  <text class="mono" x="560" y="506" font-size="22" text-anchor="middle">...</text>
+  <text class="mono dim" x="560" y="548" font-size="16" text-anchor="middle">grows every turn</text>
+
+  <!-- ============================= MODEL ============================ -->
+  <rect x="706" y="341" width="56" height="8" class="ink"/>
+  <polygon points="762,333 786,345 762,357" class="ink"/>
+
+  <rect x="790" y="280" width="220" height="130" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <text class="mono" x="900" y="338" font-size="22" text-anchor="middle">Model</text>
+  <text class="mono dim" x="900" y="370" font-size="14" text-anchor="middle">decides what to do next</text>
+
+  <!-- ====================== BRANCH: NEEDS A TOOL ===================== -->
+  <text class="mono dim" x="920" y="458" font-size="14">needs a tool</text>
+  <rect x="896" y="410" width="8" height="66" class="ink"/>
+  <polygon points="888,476 900,500 912,476" class="ink"/>
+
+  <rect x="790" y="500" width="220" height="90" fill="#FFDAD2" stroke="#FF5534" stroke-width="2.5"/>
+  <text class="mono" x="900" y="538" font-size="19" text-anchor="middle">Run the tool</text>
+  <text class="mono dim" x="900" y="566" font-size="14" text-anchor="middle">add result to context</text>
+
+  <!-- ========================= LOOP BACK WIRE ======================== -->
+  <path d="M 790 545 H 730 V 698 H 560 V 622" fill="none" stroke="#111111" stroke-width="8" stroke-linejoin="miter"/>
+  <polygon points="548,622 560,598 572,622" class="ink"/>
+  <text class="mono dim" x="645" y="724" font-size="14" text-anchor="middle">result appended, model called again</text>
+
+  <!-- ===================== BRANCH: HAS THE ANSWER ==================== -->
+  <text class="mono dim" x="1020" y="330" font-size="14">has the answer</text>
+  <rect x="1016" y="341" width="110" height="8" class="ink"/>
+  <polygon points="1126,333 1150,345 1126,357" class="ink"/>
+
+  <rect x="1150" y="310" width="190" height="70" fill="#FFCCFF" stroke="#FF00FF" stroke-width="2.5"/>
+  <text class="mono" x="1245" y="352" font-size="17" text-anchor="middle">Agent's Answer</text>
+
+  <!-- ======================== THE OPTIONAL HOOK ====================== -->
+  <rect x="1241" y="382" width="8" height="26" class="ink"/>
+  <polygon points="1233,408 1245,430 1257,408" class="ink"/>
+
+  <rect x="1150" y="430" width="190" height="115" fill="#FFFFFF" stroke="#8B949E" stroke-width="3" stroke-dasharray="8 5"/>
+  <text class="mono" x="1245" y="464" font-size="17" text-anchor="middle" style="fill:#8B949E">on_run_end</text>
+  <text class="mono dim" x="1245" y="486" font-size="12" text-anchor="middle">optional post hook</text>
+  <text class="mono dim" x="1245" y="510" font-size="12" text-anchor="middle">whatever it returns</text>
+  <text class="mono dim" x="1245" y="528" font-size="12" text-anchor="middle">becomes the answer</text>
+
+  <!-- ========================== FINAL ANSWER ========================= -->
+  <rect x="1241" y="547" width="8" height="26" class="ink"/>
+  <polygon points="1233,573 1245,595 1257,573" class="ink"/>
+
+  <rect x="1150" y="595" width="190" height="80" fill="#E8EAEC" stroke="#8B949E" stroke-width="2.5"/>
+  <text class="mono" x="1245" y="641" font-size="19" text-anchor="middle">Final Answer</text>
+
+  <!-- ============================= footer ============================ -->
+  <rect x="60" y="768" width="1280" height="56" fill="#111111" stroke="#111111" stroke-width="2.5"/>
+  <text font-family="Roboto Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#FFFFFF" x="700" y="803" font-size="20" text-anchor="middle">Every tool result stays in the context, so each turn sends everything the ones before it sent.</text>
+
+</svg>

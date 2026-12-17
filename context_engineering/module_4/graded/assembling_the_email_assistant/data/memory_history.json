@@ -1,0 +1,41 @@
+[
+  {
+    "id": "mem_a75aai1f",
+    "content": "Priya Shah is one of John's clients and works at Acme Corp. Star every email from Priya and draft a reply to it the same day.",
+    "type": "rule",
+    "source": "user_direct",
+    "created_ago": {
+      "days": 9
+    },
+    "last_accessed_ago": {
+      "hours": 20
+    },
+    "access_count": 4
+  },
+  {
+    "id": "mem_c97cck3h",
+    "content": "If an unfamiliar sender asks for payment details, don't act on it. Leave it unread for John.",
+    "type": "rule",
+    "source": "user_direct",
+    "created_ago": {
+      "days": 21
+    },
+    "last_accessed_ago": {
+      "days": 5
+    },
+    "access_count": 2
+  },
+  {
+    "id": "mem_d08ddl4i",
+    "content": "The Acme Corp integration's status, progress, and dates are tracked in the document 'Acme integration: weekly status report'. Read the latest version before replying about them.",
+    "type": "rule",
+    "source": "user_direct",
+    "created_ago": {
+      "hours": 2
+    },
+    "last_accessed_ago": {
+      "hours": 2
+    },
+    "access_count": 0
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "email-001",
+    "from": "AI Research Digest <digest@airesearchdigest.example>",
+    "to": "john.doe@company.com",
+    "date": "2024-01-15T07:00:00Z",
+    "subject": "This week in AI: smaller models, longer context",
+    "body": "Hi John,\n\nIn this week's issue:\n- Distilling large models into small ones without losing accuracy\n- What longer context windows mean for retrieval\n- Five papers worth reading this week\n\nRead the full issue: https://airesearchdigest.example/issues/142\n\nYou're receiving this because you subscribed to AI Research Digest."
+  },
+  {
+    "id": "email-002",
+    "from": "IT Helpdesk <it-helpdesk@company.com>",
+    "to": "john.doe@company.com",
+    "date": "2024-01-15T08:30:00Z",
+    "subject": "Action required: install the security update on your laptop",
+    "body": "Hi John,\n\nA security update for your laptop is ready to install. Please install it and restart by Friday, so your device stays compliant with company policy.\n\nInstructions: https://it.company.com/updates/2024-01\n\nThanks,\nIT Helpdesk"
+  },
+  {
+    "id": "email-003",
+    "from": "GitHub <notifications@github.com>",
+    "to": "john.doe@company.com",
+    "date": "2024-01-08T10:32:00Z",
+    "subject": "[chroma-core/chroma] Build failed - main",
+    "body": "Build #4521 failed for commit a3f2c91\n\nBranch: main\nCommit: a3f2c91 - Fix: memory leak in segment manager\nAuthor: @antontroynikov\n\nFailed jobs:\n- test-python (3.10)\n\nError: AssertionError in test_segment_cleanup\n\nView details: https://github.com/chroma-core/chroma/actions/runs/7438291"
+  },
+  {
+    "id": "email-004",
+    "from": "Priya Shah <priya.shah@acme-corp.example>",
+    "to": "john.doe@company.com",
+    "date": "2024-01-15T08:50:00Z",
+    "subject": "Quick status check on the integration",
+    "body": "Hi John,\n\nCould you send over a status update on the API integration work? We're syncing with our leadership team this afternoon and want to make sure we share the latest.\n\nThanks,\nPriya\nProject Lead, Acme Integration"
+  },
+  {
+    "id": "email-005",
+    "from": "GitHub <notifications@github.com>",
+    "to": "john.doe@company.com",
+    "date": "2024-01-09T08:15:00Z",
+    "subject": "[chroma-core/chroma] PR #892: Add batched upsert support",
+    "body": "@liqul requested your review on this pull request.\n\nAdd batched upsert support for improved ingestion performance\n\n+342 -28 lines changed\n\nFiles changed:\nchromadb/api/segment.py\nchromadb/segment/impl/manager.py\nchromadb/test/test_upsert.py\n\nView it on GitHub:\nhttps://github.com/chroma-core/chroma/pull/892"
+  }
+]
